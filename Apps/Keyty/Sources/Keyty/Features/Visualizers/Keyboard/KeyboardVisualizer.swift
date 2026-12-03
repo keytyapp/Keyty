@@ -37,6 +37,8 @@ final class KeyboardVisualizer {
     private var currentModifierFlags: NSEvent.ModifierFlags = []
     private var lastModifierFlags: NSEvent.ModifierFlags = []
     private var hasPendingGroupBreak = false
+    /// Set from press to release when a left click grabbed the overlay itself.
+    private var isOverlayPressed = false
     private var lastFinalizedGroup: FinalizedGroup?
 
     convenience init() {
@@ -95,6 +97,7 @@ extension KeyboardVisualizer {
             return
 
         case .mouse(let mouseEvent):
+            guard !self.isOverlayInteraction(mouseEvent) else { return }
             guard self.visualizerSettings.showMouseEvents else { return }
             self.prepareForNextContentEvent()
 
@@ -273,6 +276,20 @@ private extension KeyboardVisualizer {
 
 // MARK: - State
 private extension KeyboardVisualizer {
+    /// Clicks that move the overlay are not part of the demo, so they are never visualized.
+    private func isOverlayInteraction(_ event: MouseEvent) -> Bool {
+        switch event.type {
+        case .leftMouseDown:
+            self.isOverlayPressed = self.visualizerWindow.isDraggable(at: event.screenLocation)
+            return self.isOverlayPressed
+        case .leftMouseUp:
+            defer { self.isOverlayPressed = false }
+            return self.isOverlayPressed
+        default:
+            return false
+        }
+    }
+
     private func prepareForNextContentEvent() {
         guard self.hasPendingGroupBreak else { return }
         self.finishCurrentGroup(retaining: self.currentModifierFlags)

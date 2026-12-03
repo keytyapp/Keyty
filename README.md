@@ -65,7 +65,7 @@ Keyty can be tuned from Settings to match your workflow and presentation style:
 - **History:** Keep a visual trail of your recent inputs.
 - **Filters:** Control whether modified keystrokes, special keys, media keys, and mouse events appear.
 - **Mouse:** Configure pointer rings and pointer icons, including visibility, shape, color, size, offset, background, and tint.
-- **Placement:** Pick the display, screen anchor, margin, and stacking direction.
+- **Placement:** Pick the display, screen anchor, margin, and stacking direction, or drag the visible keyboard overlay to any spot.
 
 ## Installation
 

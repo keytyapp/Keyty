@@ -141,6 +141,7 @@ final class DisplaysSettingsPaneViewModel: ObservableObject {
                 self.scale = Double(keyboardVisualizerSettings.scale)
                 self.customHorizontalAlignment = keyboardVisualizerSettings.customHorizontalAlignment
                 self.customVerticalAlignment = keyboardVisualizerSettings.customVerticalAlignment
+                self.syncPlacement(from: keyboardVisualizerSettings)
             }
             .store(in: &self.cancellables)
     }
@@ -180,6 +181,24 @@ extension DisplaysSettingsPaneViewModel {
 }
 
 private extension DisplaysSettingsPaneViewModel {
+    /// Picks up placement changed outside this pane, e.g. by dragging the overlay.
+    /// Only assigns differing values: every assignment writes back and publishes another change.
+    func syncPlacement(from settings: KeyboardVisualizerSettings) {
+        if settings.screenID != 0, settings.screenID != self.selectedScreen.id,
+           let screen = self.screensService.display(for: settings.screenID) {
+            self.selectedScreen = screen
+        }
+        if self.customPositionNormalizedX != Double(settings.customPositionNormalizedX) {
+            self.customPositionNormalizedX = Double(settings.customPositionNormalizedX)
+        }
+        if self.customPositionNormalizedY != Double(settings.customPositionNormalizedY) {
+            self.customPositionNormalizedY = Double(settings.customPositionNormalizedY)
+        }
+        if self.placementMode != settings.placementMode {
+            self.placementMode = settings.placementMode
+        }
+    }
+
     func stopCustomPositionSetting() {
         guard self.isSettingCustomPosition else { return }
         if let placement = self.placementCoordinator.stopSettingPosition() {

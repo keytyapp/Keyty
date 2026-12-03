@@ -13,6 +13,8 @@ final class KeyboardVisualizerGroupView: NSView {
     private var settings: KeyboardVisualizerSettings
     private var repeatCount: Int
     private var fadeWorkItem: DispatchWorkItem?
+    /// Identifies the latest scheduled fade, so a cancelled one that is already animating never completes.
+    private var fadeGeneration = 0
 
     init(
         items: [KeycapItem],
@@ -52,6 +54,8 @@ extension KeyboardVisualizerGroupView {
 
     func scheduleFadeOut(onCompletion completion: @escaping () -> Void) {
         self.fadeWorkItem?.cancel()
+        self.fadeGeneration += 1
+        let generation = self.fadeGeneration
         let delay = max(0.1, self.settings.fadeDelay)
         let duration = max(0, self.settings.fadeDuration)
         let workItem = DispatchWorkItem { [weak self] in
@@ -59,12 +63,24 @@ extension KeyboardVisualizerGroupView {
             NSAnimationContext.runAnimationGroup { context in
                 context.duration = duration
                 self.animator().alphaValue = 0
-            } completionHandler: {
+            } completionHandler: { [weak self] in
+                guard self?.fadeGeneration == generation else { return }
                 completion()
             }
         }
         self.fadeWorkItem = workItem
         DispatchQueue.main.asyncAfter(deadline: .now() + delay, execute: workItem)
+    }
+
+    /// Stops a pending or running fade and restores full visibility.
+    func cancelFadeOut() {
+        self.fadeWorkItem?.cancel()
+        self.fadeWorkItem = nil
+        self.fadeGeneration += 1
+        NSAnimationContext.runAnimationGroup { context in
+            context.duration = 0
+            self.animator().alphaValue = 1
+        }
     }
 }
 

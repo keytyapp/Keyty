@@ -17,6 +17,7 @@ final class KeyboardVisualizerPlacementWindowController: NSWindowController, Key
     private let screensService: any ScreenServiceProvider
     private var onPlacementChanged: PlacementChangeHandler?
     private var placementCancellable: AnyCancellable?
+    private var lastPreviewFrame: CGRect?
     private var appliedAlignment: Alignment?
 
     init(
@@ -37,7 +38,7 @@ final class KeyboardVisualizerPlacementWindowController: NSWindowController, Key
 // MARK: - Placement
 extension KeyboardVisualizerPlacementWindowController {
     /// Display and position the preview window resolved to,
-    /// normalized to that display's visible frame.
+    /// normalized to that display's full frame.
     struct Placement {
         let screenID: CGDirectDisplayID
         let positionX: CGFloat
@@ -64,34 +65,24 @@ extension KeyboardVisualizerPlacementWindowController {
             return
         }
 
-        guard let visibleFrame = self.resolvedVisibleFrame() else { return }
-
         let contentView = KeyboardVisualizerGroupView(items: Self.previewItems(settings: self.settings), settings: self.settings)
-        let previewAlignment = self.previewAlignment
-        let frame = KeyboardVisualizerAlignment.frame(
-            for: contentView.preferredSize,
-            atNormalized: CGPoint(
-                x: self.settings.customPositionNormalizedX,
-                y: self.settings.customPositionNormalizedY
-            ),
-            in: visibleFrame,
-            horizontal: previewAlignment.horizontal,
-            vertical: previewAlignment.vertical
-        )
+        guard let frame = self.settings.customFrame(for: contentView.preferredSize, using: self.screensService) else { return }
         let window = Window(frame: frame, contentView: contentView)
         window.onMoveEnded = { [weak self] in
             self?.notifyPlacementChanged()
         }
         self.window = window
-        self.appliedAlignment = previewAlignment
+        self.appliedAlignment = self.previewAlignment
         self.observePlacementChanges()
         window.orderFrontRegardless()
+        self.lastPreviewFrame = window.frame
     }
 
     func stopSettingPosition() -> Placement? {
         guard let window = self.window else { return nil }
 
-        let placement = self.placement(for: self.previewAnchorPoint(in: window.frame))
+        let placement = self.changedPlacement()
+        self.lastPreviewFrame = nil
         window.close()
         self.onPlacementChanged = nil
         self.placementCancellable = nil
@@ -104,18 +95,18 @@ extension KeyboardVisualizerPlacementWindowController {
 extension KeyboardVisualizerPlacementWindowController {
     static func placement(
         for point: CGPoint,
-        in visibleFrames: [(screenID: CGDirectDisplayID, frame: CGRect)]
+        in displayFrames: [(screenID: CGDirectDisplayID, frame: CGRect)]
     ) -> Placement? {
-        guard let visibleFrame = visibleFrames.first(where: { $0.frame.contains(point) })
-            ?? Self.nearestVisibleFrame(to: point, in: visibleFrames)
+        guard let display = displayFrames.first(where: { $0.frame.contains(point) })
+            ?? Self.nearestDisplayFrame(to: point, in: displayFrames)
         else {
             return nil
         }
 
-        let position = visibleFrame.frame.normalizedPoint(for: point)
+        let position = display.frame.normalizedPoint(for: point)
 
         return Placement(
-            screenID: visibleFrame.screenID,
+            screenID: display.screenID,
             positionX: position.x,
             positionY: position.y
         )
@@ -148,10 +139,6 @@ private extension KeyboardVisualizerPlacementWindowController {
         )
     }
 
-    func resolvedVisibleFrame() -> CGRect? {
-        self.screensService.visibleFrame(preferring: self.settings.screenID)
-    }
-
     var previewAlignment: Alignment {
         Alignment(
             horizontal: self.settings.effectiveHorizontalAlignment,
@@ -173,21 +160,34 @@ private extension KeyboardVisualizerPlacementWindowController {
         guard alignment != self.appliedAlignment else { return }
         self.appliedAlignment = alignment
 
+        self.lastPreviewFrame = nil
         self.notifyPlacementChanged()
     }
 
-    func placement(for point: CGPoint) -> Placement? {
-        Self.placement(for: point, in: self.visibleFrames())
+    func changedPlacement() -> Placement? {
+        guard let window = self.window, window.frame != self.lastPreviewFrame else { return nil }
+        let frames = self.screensService.screens.map { (screenID: $0.id, frame: $0.frame) }
+        guard let placement = Self.placement(for: self.previewAnchorPoint(in: window.frame), in: frames),
+              let screen = self.screensService.display(for: placement.screenID) else { return nil }
+        let frame = KeyboardVisualizerAlignment.frame(
+            for: window.frame.size,
+            atNormalized: CGPoint(x: placement.positionX, y: placement.positionY),
+            in: screen.frame,
+            horizontal: self.previewAlignment.horizontal,
+            vertical: self.previewAlignment.vertical
+        )
+        if frame != window.frame {
+            window.setFrame(frame, display: true)
+        }
+        self.lastPreviewFrame = window.frame
+        let position = screen.frame.normalizedPoint(for: self.previewAnchorPoint(in: window.frame))
+        return Placement(screenID: screen.id, positionX: position.x, positionY: position.y)
     }
 
     func notifyPlacementChanged() {
-        guard let window = self.window,
-              let placement = self.placement(for: self.previewAnchorPoint(in: window.frame))
-        else {
-            return
+        if let placement = self.changedPlacement() {
+            self.onPlacementChanged?(placement)
         }
-
-        self.onPlacementChanged?(placement)
     }
 
     func previewAnchorPoint(in frame: CGRect) -> CGPoint {
@@ -199,18 +199,11 @@ private extension KeyboardVisualizerPlacementWindowController {
         )
     }
 
-    func visibleFrames() -> [(screenID: CGDirectDisplayID, frame: CGRect)] {
-        self.screensService.screens.compactMap { screen in
-            guard let frame = self.screensService.visibleFrame(for: screen.id) else { return nil }
-            return (screen.id, frame)
-        }
-    }
-
-    static func nearestVisibleFrame(
+    static func nearestDisplayFrame(
         to point: CGPoint,
-        in visibleFrames: [(screenID: CGDirectDisplayID, frame: CGRect)]
+        in displayFrames: [(screenID: CGDirectDisplayID, frame: CGRect)]
     ) -> (screenID: CGDirectDisplayID, frame: CGRect)? {
-        visibleFrames.min { lhs, rhs in
+        displayFrames.min { lhs, rhs in
             lhs.frame.squaredDistance(to: point) < rhs.frame.squaredDistance(to: point)
         }
     }

@@ -33,9 +33,9 @@ protocol KeyboardVisualizerSettingsProtocol: AnyObject {
     var anchor: KeyboardVisualizerAnchor { get set }
     /// Selects whether the keyboard overlay uses a predefined anchor or a custom normalized position.
     var placementMode: KeyboardVisualizerSettings.PlacementMode { get set }
-    /// Horizontal custom overlay position normalized to the selected display visible frame.
+    /// Horizontal custom overlay position normalized to the stored coordinate space.
     var customPositionNormalizedX: CGFloat { get set }
-    /// Vertical custom overlay position normalized to the selected display visible frame.
+    /// Vertical custom overlay position normalized to the stored coordinate space.
     var customPositionNormalizedY: CGFloat { get set }
     /// Horizontal alignment used when custom placement is selected.
     var customHorizontalAlignment: KeyboardVisualizerAlignment { get set }
@@ -102,6 +102,7 @@ final class KeyboardVisualizerSettings: KeyboardVisualizerSettingsProtocol, HasS
         self.screenID = screenID
         self.customPositionNormalizedX = normalizedX
         self.customPositionNormalizedY = normalizedY
+        self.coordinateSpace = .fullDisplay
     }
 
     /// Whether the keyboard overlay window should render input events.
@@ -277,6 +278,12 @@ final class KeyboardVisualizerSettings: KeyboardVisualizerSettingsProtocol, HasS
         didSet {
             self.placementChangesSubject.send(())
         }
+    }
+
+    /// Coordinate space of `customPositionNormalizedX`/`Y`; set to `.fullDisplay` by `applyCustomPlacement`.
+    @Stored(.enum(KeyboardVisualizerSettingsKeys.coordinateSpace, default: .visibleFrame))
+    private(set) var coordinateSpace: CoordinateSpace {
+        didSet { self.placementChangesSubject.send(()) }
     }
 
     @Stored(.cgFloat(KeyboardVisualizerSettingsKeys.customPositionNormalizedX, default: 0.5, clamp: 0...1))

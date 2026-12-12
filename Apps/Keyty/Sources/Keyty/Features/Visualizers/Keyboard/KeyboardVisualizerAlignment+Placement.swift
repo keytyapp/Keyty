@@ -53,22 +53,44 @@ extension KeyboardVisualizerAlignment {
     }
 
     /// Frame of `size` whose aligned edges sit on the normalized position, clamped inside
-    /// `visibleFrame`.
+    /// `displayFrame`.
     static func frame(
         for size: CGSize,
         atNormalized position: CGPoint,
-        in visibleFrame: CGRect,
+        in displayFrame: CGRect,
         horizontal: KeyboardVisualizerAlignment,
         vertical: KeyboardVisualizerAlignment
     ) -> CGRect {
-        let anchor = visibleFrame.point(forNormalized: position)
+        let anchor = displayFrame.point(forNormalized: position)
         let origin = CGPoint(
             x: horizontal.originX(for: size.width, anchoredAt: anchor.x)
-                .clamped(minimum: visibleFrame.minX, maximum: visibleFrame.maxX - size.width),
+                .clamped(minimum: displayFrame.minX, maximum: displayFrame.maxX - size.width),
             y: vertical.originY(for: size.height, anchoredAt: anchor.y)
-                .clamped(minimum: visibleFrame.minY, maximum: visibleFrame.maxY - size.height)
+                .clamped(minimum: displayFrame.minY, maximum: displayFrame.maxY - size.height)
         )
 
         return CGRect(origin: origin, size: size)
+    }
+}
+
+extension KeyboardVisualizerSettings {
+    /// Resolve older positions against the usable area before laying out on the full display.
+    func displayPosition(on screen: Screen, using screens: any ScreenServiceProvider) -> CGPoint {
+        let position = CGPoint(x: self.customPositionNormalizedX, y: self.customPositionNormalizedY)
+        guard self.coordinateSpace == .visibleFrame, let visible = screens.visibleFrame(for: screen.id) else {
+            return position
+        }
+        return screen.frame.normalizedPoint(for: visible.point(forNormalized: position))
+    }
+
+    func customFrame(for size: CGSize, using screens: any ScreenServiceProvider) -> CGRect? {
+        guard let screen = screens.display(for: self.screenID) ?? screens.mainDisplay() else { return nil }
+        return KeyboardVisualizerAlignment.frame(
+            for: size,
+            atNormalized: self.displayPosition(on: screen, using: screens),
+            in: screen.frame,
+            horizontal: self.effectiveHorizontalAlignment,
+            vertical: self.customVerticalAlignment
+        )
     }
 }

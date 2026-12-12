@@ -7,6 +7,7 @@
 //
 
 import AppKit
+import CoreServices
 
 #if !APP_STORE
 import AppMover
@@ -19,6 +20,10 @@ final class AppController: NSObject {
     private let dependencies: AppDependencies
     private let updateService: any UpdateService
     private var permissionsObservationToken: PermissionObservationToken?
+    
+    private var hasReceivedOpenURLs = false
+    private var requestedInteractiveLaunch = false
+    private var isWaitingForLaunchURL = false
 
     override init() {
         self.updateService = UpdateServiceFactory.make()
@@ -57,6 +62,17 @@ extension AppController: NSApplicationDelegate {
             return
         }
 
+        if self.hasReceivedOpenURLs {
+            self.finishAutomationLaunch()
+            return
+        }
+
+        guard self.requestedInteractiveLaunch else {
+            // Launch Services can deliver a background launch's URL after this callback.
+            self.isWaitingForLaunchURL = true
+            return
+        }
+
         NSApp.activate(ignoringOtherApps: true)
 
         #if !DEBUG && !APP_STORE
@@ -65,6 +81,8 @@ extension AppController: NSApplicationDelegate {
         }
         #endif
 
+        self.registerAutomationURLHandler()
+        self.updateService.start()
         self.dependencies.captureController.start()
 
         if self.dependencies.permissionsOnboardingWindowController.needsOnboarding {
@@ -80,6 +98,27 @@ extension AppController: NSApplicationDelegate {
 
         self.checkForUpdatesAtLaunchIfNeeded()
         self.showSettingsAtLaunchIfNeeded()
+    }
+
+    func application(_ application: NSApplication, open urls: [URL]) {
+        guard ProcessEnvironment.isRunningApp else { return }
+
+        self.hasReceivedOpenURLs = true
+        for url in urls {
+            AutomationCommand(forwardedURL: url)?.apply(
+                settings: self.dependencies.settings,
+                captureController: self.dependencies.captureController
+            )
+        }
+        if self.isWaitingForLaunchURL {
+            self.isWaitingForLaunchURL = false
+            self.finishAutomationLaunch()
+        }
+    }
+
+    func applicationOpenUntitledFile(_ sender: NSApplication) -> Bool {
+        self.requestedInteractiveLaunch = true
+        return false
     }
 
     func applicationWillTerminate(_ notification: Notification) {
@@ -98,6 +137,22 @@ extension AppController: NSApplicationDelegate {
 
 // MARK: - Settings Presentation
 private extension AppController {
+    func finishAutomationLaunch() {
+        guard self.dependencies.appSettings.allowsURLAutomation else {
+            NSApp.terminate(nil)
+            return
+        }
+        self.dependencies.captureController.start()
+    }
+
+    func registerAutomationURLHandler() {
+        let helperURL = Bundle.main.bundleURL.appendingPathComponent(
+            "Contents/Helpers/KeytyURLHandler.app",
+            isDirectory: true
+        )
+        LSRegisterURL(helperURL as CFURL, true)
+    }
+
     func updatePermissionStatus() {
         self.statusItemController.hasEventListeningPermission = self.dependencies.permissionsService.canCaptureInputEvents
     }
@@ -113,6 +168,7 @@ private extension AppController {
     }
 
     func showSettingsWindow(_ sender: Any?) {
+        self.updateService.start()
         NSApp.activate(ignoringOtherApps: true)
         self.dependencies.settingsWindowController.window?.center()
         self.dependencies.settingsWindowController.showWindow(sender)

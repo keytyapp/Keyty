@@ -83,6 +83,9 @@
 "general.reset_all_settings_confirmation_button" = "Einstellungen zurücksetzen";
 "general.reset_all_settings_cancel_button" = "Abbrechen";
 
+"general.allow_url_automation" = "URL-Automatisierung erlauben";
+"general.allow_url_automation_subtitle" = "Anderen Apps und Skripten erlauben, Visualisierungen über keyty://-Links zu steuern.";
+
 /* Event capture */
 "event_tap.creation_failed" = "Die Eingabeerfassung konnte nicht gestartet werden. Die Berechtigung für Bedienungshilfen ist erforderlich.";
 

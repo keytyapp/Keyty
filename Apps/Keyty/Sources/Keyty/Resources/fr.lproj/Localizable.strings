@@ -83,6 +83,9 @@
 "general.reset_all_settings_confirmation_button" = "Réinitialiser les réglages";
 "general.reset_all_settings_cancel_button" = "Annuler";
 
+"general.allow_url_automation" = "Autoriser l’automatisation par URL";
+"general.allow_url_automation_subtitle" = "Permettre aux autres apps et scripts de contrôler les visualisations via des liens keyty://.";
+
 /* Event capture */
 "event_tap.creation_failed" = "Impossible de démarrer la détection des entrées. L’autorisation d’accessibilité est requise.";
 

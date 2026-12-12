@@ -83,6 +83,9 @@
 "general.reset_all_settings_confirmation_button" = "Скинути параметри";
 "general.reset_all_settings_cancel_button" = "Скасувати";
 
+"general.allow_url_automation" = "Дозволити автоматизацію через URL";
+"general.allow_url_automation_subtitle" = "Дозвольте іншим програмам і скриптам керувати візуалізаціями через посилання keyty://.";
+
 /* Event capture */
 "event_tap.creation_failed" = "Не вдалося почати відстеження введення. Потрібен дозвіл «Доступність».";
 

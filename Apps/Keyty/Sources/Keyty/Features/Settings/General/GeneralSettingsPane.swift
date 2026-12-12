@@ -77,6 +77,19 @@ struct GeneralSettingsPane: View {
 
             SettingsSectionView(title: L10n.General.settingsSectionTitle) {
                 SettingsControlRow(
+                    title: L10n.General.allowUrlAutomation,
+                    subtitle: L10n.General.allowUrlAutomationSubtitle
+                ) {
+                    Toggle("", isOn: $model.allowsURLAutomation)
+                        .labelsHidden()
+                        .accessibilityLabel(L10n.General.allowUrlAutomation)
+                        .toggleStyle(.switch)
+                        .controlSize(.small)
+                }
+
+                Divider()
+
+                SettingsControlRow(
                     title: L10n.General.resetAllSettingsTitle,
                     subtitle: L10n.General.resetAllSettingsSubtitle
                 ) {

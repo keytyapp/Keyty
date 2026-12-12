@@ -17,8 +17,9 @@ extension MouseSettingsPaneViewModel {
         private var colorSelectionOverride: String?
 
         var enabled: Bool {
-            didSet {
-                self.visualizer.isEnabled = self.enabled
+            get { self.settings.isEnabled }
+            set {
+                self.visualizer.isEnabled = newValue
                 self.onChange?()
             }
         }
@@ -82,7 +83,6 @@ extension MouseSettingsPaneViewModel {
         ) {
             self.visualizer = visualizer
             self.settings = settings
-            self.enabled = visualizer.isEnabled
             self.color = settings.color
             self.alwaysVisible = settings.alwaysVisible
             self.size = Double(settings.size)

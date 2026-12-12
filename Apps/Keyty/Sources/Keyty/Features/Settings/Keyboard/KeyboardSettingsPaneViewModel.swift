@@ -7,6 +7,7 @@
 //
 
 import AppKit
+import Combine
 import SwiftUI
 
 @MainActor
@@ -16,6 +17,7 @@ final class KeyboardSettingsPaneViewModel: ObservableObject {
 
     private let settings: KeyboardVisualizerSettings
     private var legendColorSelectionOverride: String?
+    private var isEnabledObservation: AnyCancellable?
 
     let maxCountRange: ClosedRange<Int> = 1...12
     let scaleRange: ClosedRange<Double> = 0.5...2.0
@@ -169,6 +171,10 @@ final class KeyboardSettingsPaneViewModel: ObservableObject {
         self.showSpecialKeys = settings.showSpecialKeys
         self.showMediaKeyButtons = settings.showMediaKeyButtons
         self.showMouseEvents = settings.showMouseEvents
+        self.isEnabledObservation = settings.isEnabledChanges.sink { [weak self] isEnabled in
+            guard let self, self.isEnabled != isEnabled else { return }
+            self.isEnabled = isEnabled
+        }
     }
 
     var previewIdentity: String {

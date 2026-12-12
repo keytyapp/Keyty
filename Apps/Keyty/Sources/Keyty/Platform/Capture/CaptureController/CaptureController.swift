@@ -53,9 +53,8 @@ final class CaptureController {
 
 // MARK: - Public API
 extension CaptureController {
-    /// Call once at launch. Starts capturing immediately if permitted, otherwise waits for permission.
+    /// Applies the current capture intent at launch and after permission onboarding.
     func start() {
-        self.shouldCapture = true
         self.transition(trigger: .appStarted)
     }
 
@@ -76,10 +75,16 @@ extension CaptureController {
         self.transition(trigger: .userDisabledCapture)
     }
 
+    /// Sets the global capture intent. Only interactive actions request permission.
+    func setCapturing(_ enabled: Bool, requestsPermission: Bool = false) {
+        guard enabled != self.shouldCapture else { return }
+        self.shouldCapture = enabled
+        self.transition(trigger: enabled ? .userEnabledCapture(requestsPermission: requestsPermission) : .userDisabledCapture)
+    }
+
     /// Switches input capture between its enabled and disabled states.
     func toggleCapturing() {
-        self.shouldCapture.toggle()
-        self.transition(trigger: self.shouldCapture ? .userEnabledCapture : .userDisabledCapture)
+        self.setCapturing(!self.shouldCapture, requestsPermission: true)
     }
 }
 
@@ -99,7 +104,7 @@ private extension CaptureController {
             self.stopCapture()
             self.state = self.state == .capturing ? .blockedByPermission : .waitingForPermission
             // Only prompt on an explicit user action; launching must stay silent.
-            if case .userEnabledCapture = trigger {
+            if case .userEnabledCapture(requestsPermission: true) = trigger {
                 self.permissionsService.request(.inputCapture)
             }
             return

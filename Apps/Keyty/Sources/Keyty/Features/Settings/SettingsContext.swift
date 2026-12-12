@@ -18,9 +18,9 @@ final class SettingsContext {
     let placementCoordinator: any KeyboardVisualizerPlacementCoordinating
 
     var appSettings: any AppSettingsProtocol { self.settings.appSettings }
-    var pointerRingSettings: any PointerRingSettingsProtocol { self.settings.pointerRingSettings }
-    var pointerRipplesSettings: any PointerRipplesSettingsProtocol { self.settings.pointerRipplesSettings }
-    var pointerIconSettings: any PointerIconSettingsProtocol { self.settings.pointerIconSettings }
+    var pointerRingSettings: any PointerRingSettingsProtocol & ReactiveSettings { self.settings.pointerRingSettings }
+    var pointerRipplesSettings: any PointerRipplesSettingsProtocol & ReactiveSettings { self.settings.pointerRipplesSettings }
+    var pointerIconSettings: any PointerIconSettingsProtocol & ReactiveSettings { self.settings.pointerIconSettings }
     var keyboardVisualizerSettings: KeyboardVisualizerSettings { self.settings.keyboardVisualizerSettings }
 
     init(

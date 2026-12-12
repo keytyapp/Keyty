@@ -11,7 +11,7 @@ import XCTest
 
 @MainActor
 final class CaptureControllerTests: XCTestCase {
-    private var store: InMemoryKeyValueStore!
+    private var settings: AppSettingsContainer!
     private var keyboardVisualizer: KeyboardVisualizer!
     private var pointerVisualizersManager: PointerVisualizersManager!
     private var permissionsService: TestPermissionsService!
@@ -20,11 +20,13 @@ final class CaptureControllerTests: XCTestCase {
 
     override func setUp() {
         super.setUp()
-        self.store = InMemoryKeyValueStore()
-        let settings = KeyboardVisualizerSettings(store: self.store)
-        settings.registerDefaults()
-        self.keyboardVisualizer = KeyboardVisualizer(settings: settings)
-        self.pointerVisualizersManager = PointerVisualizersManager()
+        self.settings = AppSettingsContainer(store: InMemoryKeyValueStore())
+        self.keyboardVisualizer = KeyboardVisualizer(settings: self.settings.keyboardVisualizerSettings)
+        self.pointerVisualizersManager = PointerVisualizersManager(
+            pointerRingSettings: self.settings.pointerRingSettings,
+            pointerRipplesSettings: self.settings.pointerRipplesSettings,
+            pointerIconSettings: self.settings.pointerIconSettings
+        )
         self.permissionsService = TestPermissionsService()
         self.eventTap = TestEventTap()
         self.controller = CaptureController(
@@ -41,7 +43,7 @@ final class CaptureControllerTests: XCTestCase {
         self.permissionsService = nil
         self.pointerVisualizersManager = nil
         self.keyboardVisualizer = nil
-        self.store = nil
+        self.settings = nil
         super.tearDown()
     }
 
@@ -121,6 +123,175 @@ final class CaptureControllerTests: XCTestCase {
 
         XCTAssertEqual(self.eventTap.removeCount, 1)
         XCTAssertFalse(self.controller.isCapturing)
+    }
+
+    // MARK: - URL Automation
+
+    func testAutomationCanBeDisabledAndResetReenablesIt() {
+        XCTAssertTrue(self.settings.appSettings.allowsURLAutomation)
+        self.settings.appSettings.allowsURLAutomation = false
+        let reloadedSettings = AppSettingsContainer(store: self.settings.store)
+        XCTAssertFalse(reloadedSettings.appSettings.allowsURLAutomation)
+
+        self.controller.start()
+        AutomationCommand.disableVisualizers.apply(settings: self.settings, captureController: self.controller)
+        AutomationCommand.disableKeyboardVisualizer.apply(settings: self.settings, captureController: self.controller)
+        XCTAssertTrue(self.controller.isCapturing)
+        XCTAssertTrue(self.settings.keyboardVisualizerSettings.isEnabled)
+
+        self.settings.resetAllSettingsToDefaults()
+
+        XCTAssertTrue(self.settings.appSettings.allowsURLAutomation)
+        AutomationCommand.disableVisualizers.apply(settings: self.settings, captureController: self.controller)
+        XCTAssertFalse(self.controller.isCapturing)
+    }
+
+    func testOnlySupportedURLsMatchAutomationCommands() throws {
+        let validURLs: [String: AutomationCommand] = [
+            "keyty://visualizers/on": .enableVisualizers,
+            "keyty://visualizers/off": .disableVisualizers,
+            "keyty://keyboard-visualizer/on": .enableKeyboardVisualizer,
+            "keyty://keyboard-visualizer/off": .disableKeyboardVisualizer,
+            "keyty://mouse-visualizer/ring/on": .enablePointerRing,
+            "keyty://mouse-visualizer/ring/off": .disablePointerRing,
+            "keyty://mouse-visualizer/icon/on": .enablePointerIcon,
+            "keyty://mouse-visualizer/icon/off": .disablePointerIcon,
+            "keyty://mouse-visualizer/ripples/on": .enablePointerRipples,
+            "keyty://mouse-visualizer/ripples/off": .disablePointerRipples,
+        ]
+        for (link, command) in validURLs {
+            let url = try XCTUnwrap(URL(string: link))
+            XCTAssertEqual(AutomationCommand(publicURL: url), command)
+            let forwardedURL = try XCTUnwrap(command.forwardedURL)
+            XCTAssertEqual(AutomationCommand(forwardedURL: forwardedURL), command)
+            XCTAssertNil(AutomationCommand(publicURL: forwardedURL))
+        }
+
+        for link in [
+            "https://visualizers/on", "keyty:/visualizers/on", "keyty://visualizers",
+            "keyty://visualizers/toggle", "keyty://mouse-visualizer/off",
+            "keyty://mouse-visualizer/unknown/on", "keyty://mouse-visualizer/ring/toggle",
+            "keyty://visualizers/on/", "keyty://visualizers/on?value=off", "keyty://visualizers/on#off",
+            "keyty://user@visualizers/on", "keyty://visualizers:123/on", "keyty://visualizers/%6Fn",
+        ] {
+            let url = try XCTUnwrap(URL(string: link))
+            XCTAssertNil(AutomationCommand(publicURL: url), link)
+        }
+    }
+
+    func testGlobalAutomationIsIdempotentAndPreservesOverlayPreferences() {
+        self.settings.keyboardVisualizerSettings.isEnabled = false
+        self.settings.pointerRingSettings.isEnabled = true
+        self.settings.pointerRipplesSettings.isEnabled = false
+        self.settings.pointerIconSettings.isEnabled = true
+        self.controller.start()
+
+        for _ in 0..<2 {
+            AutomationCommand.disableVisualizers.apply(settings: self.settings, captureController: self.controller)
+        }
+        XCTAssertFalse(self.controller.isCapturing)
+        XCTAssertEqual(self.eventTap.removeCount, 1)
+
+        for _ in 0..<2 {
+            AutomationCommand.enableVisualizers.apply(settings: self.settings, captureController: self.controller)
+        }
+        XCTAssertTrue(self.controller.isCapturing)
+        XCTAssertEqual(self.eventTap.installCount, 2)
+        XCTAssertFalse(self.settings.keyboardVisualizerSettings.isEnabled)
+        XCTAssertTrue(self.settings.pointerRingSettings.isEnabled)
+        XCTAssertFalse(self.settings.pointerRipplesSettings.isEnabled)
+        XCTAssertTrue(self.settings.pointerIconSettings.isEnabled)
+    }
+
+    func testColdLaunchAutomationCanKeepCaptureOff() {
+        AutomationCommand.disableVisualizers.apply(settings: self.settings, captureController: self.controller)
+        self.controller.start()
+
+        XCTAssertFalse(self.controller.isCapturing)
+        XCTAssertEqual(self.eventTap.installCount, 0)
+    }
+
+    func testGlobalAutomationWaitsSilentlyForPermission() {
+        self.permissionsService.currentStatus = .notGranted
+        self.controller.stopCapturing()
+
+        AutomationCommand.enableVisualizers.apply(settings: self.settings, captureController: self.controller)
+
+        XCTAssertFalse(self.controller.isCapturing)
+        XCTAssertEqual(self.eventTap.installCount, 0)
+        XCTAssertEqual(self.permissionsService.requestedPermissions, [])
+
+        self.permissionsService.currentStatus = .granted
+        self.permissionsService.notifyChange()
+        XCTAssertTrue(self.controller.isCapturing)
+    }
+
+    func testKeyboardAutomationPreservesGlobalSwitchAndMousePreferences() {
+        self.settings.pointerRingSettings.isEnabled = true
+        self.settings.pointerRipplesSettings.isEnabled = false
+        self.settings.pointerIconSettings.isEnabled = true
+        self.controller.stopCapturing()
+
+        let model = KeyboardSettingsPaneViewModel(settings: self.settings.keyboardVisualizerSettings)
+        AutomationCommand.disableKeyboardVisualizer.apply(settings: self.settings, captureController: self.controller)
+        XCTAssertFalse(model.isEnabled)
+        AutomationCommand.enableKeyboardVisualizer.apply(settings: self.settings, captureController: self.controller)
+        XCTAssertTrue(model.isEnabled)
+        XCTAssertTrue(self.settings.keyboardVisualizerSettings.isEnabled)
+        XCTAssertFalse(self.controller.isCapturing)
+        XCTAssertFalse(self.keyboardVisualizer.isPresentationActive)
+        XCTAssertEqual(self.eventTap.installCount, 0)
+        XCTAssertTrue(self.settings.pointerRingSettings.isEnabled)
+        XCTAssertFalse(self.settings.pointerRipplesSettings.isEnabled)
+        XCTAssertTrue(self.settings.pointerIconSettings.isEnabled)
+    }
+
+    func testMouseAutomationSetsOnlyTheSelectedOverlayPreference() {
+        let commands: [(on: AutomationCommand, off: AutomationCommand, preferences: [Bool])] = [
+            (.enablePointerRing, .disablePointerRing, [true, false, false]),
+            (.enablePointerIcon, .disablePointerIcon, [false, true, false]),
+            (.enablePointerRipples, .disablePointerRipples, [false, false, true]),
+        ]
+        let mousePreferences = {
+            [
+                self.settings.pointerRingSettings.isEnabled,
+                self.settings.pointerIconSettings.isEnabled,
+                self.settings.pointerRipplesSettings.isEnabled,
+            ]
+        }
+        let allDisabled = [false, false, false]
+        self.controller.stopCapturing()
+
+        self.settings.appSettings.allowsURLAutomation = false
+        for command in commands {
+            command.on.apply(settings: self.settings, captureController: self.controller)
+        }
+        XCTAssertEqual(mousePreferences(), allDisabled)
+
+        self.settings.appSettings.allowsURLAutomation = true
+        for command in commands {
+            command.on.apply(settings: self.settings, captureController: self.controller)
+            command.on.apply(settings: self.settings, captureController: self.controller)
+            XCTAssertEqual(mousePreferences(), command.preferences)
+
+            command.off.apply(settings: self.settings, captureController: self.controller)
+            XCTAssertEqual(mousePreferences(), allDisabled)
+        }
+
+        for command in commands {
+            command.on.apply(settings: self.settings, captureController: self.controller)
+        }
+        for command in commands {
+            command.off.apply(settings: self.settings, captureController: self.controller)
+            command.off.apply(settings: self.settings, captureController: self.controller)
+            XCTAssertEqual(mousePreferences(), command.preferences.map { !$0 })
+            command.on.apply(settings: self.settings, captureController: self.controller)
+        }
+
+        XCTAssertTrue(self.settings.keyboardVisualizerSettings.isEnabled)
+        XCTAssertFalse(self.controller.isCapturing)
+        XCTAssertFalse(self.pointerVisualizersManager.isPresentationActive)
+        XCTAssertEqual(self.eventTap.installCount, 0)
     }
 
     // MARK: - Tap Recovery

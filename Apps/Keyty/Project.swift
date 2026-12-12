@@ -8,11 +8,15 @@
 
 import ProjectDescription
 
-let appSettings: SettingsDictionary = [
+let versionSettings: SettingsDictionary = [
+    "CURRENT_PROJECT_VERSION": "190",
+    "MARKETING_VERSION": "1.9.0",
+]
+
+let appSettings = versionSettings.merging([
     "ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS": "YES",
     "CLANG_ENABLE_OBJC_WEAK": "YES",
     "CODE_SIGN_ENTITLEMENTS": "Sources/Keyty/Resources/Keyty.entitlements",
-    "CURRENT_PROJECT_VERSION": "190",
     "DEAD_CODE_STRIPPING": "YES",
     "ENABLE_HARDENED_RUNTIME": "YES",
     "FRAMEWORK_SEARCH_PATHS": [
@@ -28,13 +32,12 @@ let appSettings: SettingsDictionary = [
         "$(inherited)",
         "@executable_path/../Frameworks",
     ],
-    "MARKETING_VERSION": "1.9.0",
     "PRODUCT_BUNDLE_IDENTIFIER": "app.keyty.Keyty",
     "PRODUCT_NAME": "Keyty",
     "PROVISIONING_PROFILE_SPECIFIER": "",
     "SWIFT_VERSION": "5.0",
     "WRAPPER_EXTENSION": "app",
-]
+]) { _, appValue in appValue }
 
 let appDebugSettings: SettingsDictionary = [
     "CODE_SIGN_IDENTITY": "Apple Development",
@@ -78,6 +81,12 @@ let appStoreDebugSettings = appStoreSettings.merging([
 ]) { _, appStoreDebugValue in
     appStoreDebugValue
 }
+
+let embedURLHandler = CopyFilesAction.wrapper(
+    name: "Embed Keyty URL handler",
+    subpath: "Contents/Helpers",
+    files: [.buildProduct(name: "KeytyURLHandler")]
+)
 
 let testSettings: SettingsDictionary = [
     "BUNDLE_LOADER": "$(TEST_HOST)",
@@ -240,7 +249,9 @@ let project = Project(
                         "Resources/AppStore-Info.plist",
                     ])]
                 ),
+                .folder("Sources/Shared"),
             ],
+            copyFiles: [embedURLHandler],
             entitlements: .file(path: "Sources/Keyty/Resources/Keyty.entitlements"),
             dependencies: [
                 .sdk(name: "Cocoa", type: .framework),
@@ -250,6 +261,7 @@ let project = Project(
                 .package(product: "ShortcutRecorder"),
                 .package(product: "Sparkle"),
                 .package(product: "AppMover"),
+                .target(name: "KeytyURLHandler"),
             ],
             settings: .settings(
                 base: appSettings,
@@ -274,7 +286,9 @@ let project = Project(
                         "Resources/AppStore-Info.plist",
                     ])]
                 ),
+                .folder("Sources/Shared"),
             ],
+            copyFiles: [embedURLHandler],
             entitlements: .file(path: "Sources/Keyty/Resources/AppStore.entitlements"),
             dependencies: [
                 .sdk(name: "Cocoa", type: .framework),
@@ -282,12 +296,57 @@ let project = Project(
                 .sdk(name: "QuartzCore", type: .framework),
                 .sdk(name: "Carbon", type: .framework),
                 .package(product: "ShortcutRecorder"),
+                .target(name: "KeytyURLHandler"),
             ],
             settings: .settings(
                 base: appSettings,
                 configurations: [
                     .debug(name: "Debug", settings: appStoreDebugSettings),
                     .release(name: "AppStore", settings: appStoreSettings),
+                ]
+            )
+        ),
+        .target(
+            name: "KeytyURLHandler",
+            destinations: .macOS,
+            product: .app,
+            bundleId: "app.keyty.Keyty.URLHandler",
+            deploymentTargets: .macOS("11.0"),
+            infoPlist: .dictionary([
+                "CFBundleExecutable": .string("$(EXECUTABLE_NAME)"),
+                "CFBundleIdentifier": .string("$(PRODUCT_BUNDLE_IDENTIFIER)"),
+                "CFBundleName": .string("$(PRODUCT_NAME)"),
+                "CFBundlePackageType": .string("APPL"),
+                "CFBundleShortVersionString": .string("$(MARKETING_VERSION)"),
+                "CFBundleVersion": .string("$(CURRENT_PROJECT_VERSION)"),
+                "LSApplicationCategoryType": .string("public.app-category.utilities"),
+                "LSMinimumSystemVersion": .string("$(MACOSX_DEPLOYMENT_TARGET)"),
+                "LSBackgroundOnly": .boolean(true),
+                "CFBundleURLTypes": .array([
+                    .dictionary([
+                        "CFBundleTypeRole": .string("Viewer"),
+                        "CFBundleURLName": .string("$(PRODUCT_BUNDLE_IDENTIFIER)"),
+                        "CFBundleURLSchemes": .array([.string("keyty")]),
+                    ]),
+                ]),
+            ]),
+            buildableFolders: [
+                .folder("Sources/KeytyURLHandler"),
+                .folder("Sources/Shared"),
+            ],
+            entitlements: .dictionary(["com.apple.security.app-sandbox": .boolean(true)]),
+            settings: .settings(
+                base: versionSettings.merging([
+                    "ENABLE_HARDENED_RUNTIME": "YES",
+                    "SKIP_INSTALL": "YES",
+                    "SWIFT_VERSION": "5.0",
+                ]) { _, handlerValue in handlerValue },
+                configurations: [
+                    .debug(name: "Debug", settings: appDebugSettings),
+                    .release(name: "Release", settings: appReleaseSettings),
+                    .release(name: "AppStore", settings: appDebugSettings.merging([
+                        "PRODUCT_BUNDLE_IDENTIFIER": "app.keyty.Keyty.AppStore.URLHandler",
+                    ]) { _, appStoreValue in appStoreValue }),
                 ]
             )
         ),

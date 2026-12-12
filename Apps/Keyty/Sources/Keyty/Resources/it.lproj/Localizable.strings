@@ -83,6 +83,9 @@
 "general.reset_all_settings_confirmation_button" = "Reimposta impostazioni";
 "general.reset_all_settings_cancel_button" = "Annulla";
 
+"general.allow_url_automation" = "Consenti l’automazione tramite URL";
+"general.allow_url_automation_subtitle" = "Consenti ad altre app e script di controllare le visualizzazioni tramite link keyty://.";
+
 /* Event capture */
 "event_tap.creation_failed" = "Impossibile creare il monitoraggio degli eventi. È richiesto il permesso Accessibilità.";
 

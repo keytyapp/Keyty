@@ -31,6 +31,7 @@ enum KeyboardVisualizerSettingsKeys {
     static let groupBackgroundTheme = "keyboard_visualizer.groupBackgroundTheme"
     static let anchor       = "keyboard_visualizer.anchor"
     static let placementMode = "keyboard_visualizer.placementMode"
+    static let coordinateSpace = "keyboard_visualizer.coordinateSpace"
     static let customPositionNormalizedX = "keyboard_visualizer.customPositionNormalizedX"
     static let customPositionNormalizedY = "keyboard_visualizer.customPositionNormalizedY"
     static let customHorizontalAlignment = "keyboard_visualizer.customHorizontalAlignment"

@@ -25,8 +25,8 @@ struct DisplaysSettingsPane: View {
                 stackAxis: self.model.stackAxis,
                 keyboardScale: self.model.scale,
                 windowPadding: self.model.windowPadding,
-                customPositionNormalizedX: self.model.customPositionNormalizedX,
-                customPositionNormalizedY: self.model.customPositionNormalizedY,
+                customPositionNormalizedX: self.model.customDisplayPosition.x,
+                customPositionNormalizedY: self.model.customDisplayPosition.y,
                 customHorizontalAlignment: self.model.customHorizontalAlignment,
                 customVerticalAlignment: self.model.customVerticalAlignment,
                 onSelectScreen: { screen in

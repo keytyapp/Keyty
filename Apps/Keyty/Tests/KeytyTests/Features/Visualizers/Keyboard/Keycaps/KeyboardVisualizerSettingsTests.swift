@@ -249,6 +249,33 @@ final class KeyboardVisualizerSettingsTests: XCTestCase {
         XCTAssertEqual(self.store.double(forKey: KeyboardVisualizerSettingsKeys.customPositionNormalizedY), 0, accuracy: 0.0001)
     }
 
+    func testCustomPositionDefaultsToUsableAreaCoordinateSpace() {
+        self.settings.registerDefaults()
+
+        XCTAssertEqual(self.settings.coordinateSpace, .visibleFrame)
+    }
+
+    func testApplyCustomPlacementSwitchesToFullDisplayCoordinateSpace() {
+        self.settings.registerDefaults()
+
+        self.settings.applyCustomPlacement(screenID: 42, normalizedX: 0.25, normalizedY: 0.75)
+
+        XCTAssertEqual(self.settings.coordinateSpace, .fullDisplay)
+        XCTAssertEqual(
+            KeyboardVisualizerSettings(store: self.store).coordinateSpace,
+            .fullDisplay
+        )
+    }
+
+    func testResetToDefaultsRestoresUsableAreaCoordinateSpace() {
+        self.settings.registerDefaults()
+        self.settings.applyCustomPlacement(screenID: 42, normalizedX: 0.25, normalizedY: 0.75)
+
+        self.settings.resetToDefaults()
+
+        XCTAssertEqual(self.settings.coordinateSpace, .visibleFrame)
+    }
+
     func testPublishesPlacementChangesForCustomPlacementSettings() {
         var receivedCount = 0
         let cancellable = self.settings.placementChanges.sink { _ in

@@ -48,12 +48,11 @@ final class DisplaysSettingsPaneViewModel: ObservableObject {
         didSet { self.keyboardVisualizerSettings.windowPadding = CGFloat(self.windowPadding) }
     }
 
-    @Published var customPositionNormalizedX: Double {
-        didSet { self.keyboardVisualizerSettings.customPositionNormalizedX = CGFloat(self.customPositionNormalizedX) }
-    }
+    @Published private(set) var customPositionNormalizedX: Double
+    @Published private(set) var customPositionNormalizedY: Double
 
-    @Published var customPositionNormalizedY: Double {
-        didSet { self.keyboardVisualizerSettings.customPositionNormalizedY = CGFloat(self.customPositionNormalizedY) }
+    var customDisplayPosition: CGPoint {
+        self.keyboardVisualizerSettings.displayPosition(on: self.selectedScreen, using: self.screensService)
     }
 
     @Published var customHorizontalAlignment: KeyboardVisualizerAlignment {
@@ -189,6 +188,11 @@ private extension DisplaysSettingsPaneViewModel {
     }
 
     func applyPlacement(_ placement: KeyboardVisualizerPlacementWindowController.Placement) {
+        self.keyboardVisualizerSettings.applyCustomPlacement(
+            screenID: placement.screenID,
+            normalizedX: placement.positionX,
+            normalizedY: placement.positionY
+        )
         self.selectedScreenID = placement.screenID
         self.customPositionNormalizedX = Double(placement.positionX)
         self.customPositionNormalizedY = Double(placement.positionY)

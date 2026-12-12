@@ -162,8 +162,6 @@ final class KeyboardVisualizerWindow: NSWindow {
             height: max(contentSize.height, Size.bootstrapWindow.height)
         )
         let targetFrame = self.anchoredFrame(for: layoutSize)
-        let customVerticalAnchorX = self.customVerticalAnchorX(in: targetFrame)
-        let customHorizontalAnchorY = self.customHorizontalAnchorY(in: targetFrame)
 
         cursor = .zero
         for (view, size) in viewSizes {
@@ -172,22 +170,12 @@ final class KeyboardVisualizerWindow: NSWindow {
             case .horizontal:
                 origin = CGPoint(
                     x: cursor.x,
-                    y: self.verticalOriginY(
-                        for: size.height,
-                        layoutHeight: layoutSize.height,
-                        alignment: alignment,
-                        customAnchorY: customHorizontalAnchorY
-                    )
+                    y: self.alignmentOffset(free: layoutSize.height - size.height, alignment: alignment)
                 )
                 cursor.x += size.width + spacing
             case .vertical:
                 origin = CGPoint(
-                    x: self.horizontalOriginX(
-                        for: size.width,
-                        layoutWidth: layoutSize.width,
-                        alignment: alignment,
-                        customAnchorX: customVerticalAnchorX
-                    ),
+                    x: self.alignmentOffset(free: layoutSize.width - size.width, alignment: alignment),
                     y: cursor.y
                 )
                 cursor.y += size.height + spacing
@@ -203,29 +191,24 @@ final class KeyboardVisualizerWindow: NSWindow {
     }
 
     /// Re-pins the window to its anchor without adding or removing any groups. Driven by
-    /// anchor-setting and screen-layout changes. Group origins are recomputed too: in custom
-    /// placement they are resolved against the anchor point, so alignment changes move them.
+    /// anchor-setting and screen-layout changes. Group origins are recomputed too: they follow
+    /// the cross-axis alignment inside the window, so alignment changes move them.
     @objc private func repositionToAnchor() {
         self.layoutGroups()
     }
 
-    /// Frame that places `contentSize` against the main screen's visible area for the
-    /// configured anchor, inset by `settings.windowPadding` from the anchored edges.
-    private func anchoredFrame(for contentSize: NSSize) -> NSRect {
-        var size = contentSize
-        size.width  = max(size.width, Size.bootstrapWindow.width)
-        size.height = max(size.height, Size.bootstrapWindow.height)
-
-        guard let area = self.resolvedVisibleFrame() else {
-            return NSRect(origin: self.frame.origin, size: size)
-        }
-
+    private func anchoredFrame(for size: NSSize) -> NSRect {
         switch self.settings.placementMode {
         case .anchored:
-            return self.anchoredFrame(size: size, in: area)
+            if let area = self.screensService.visibleFrame(preferring: self.settings.screenID) {
+                return self.anchoredFrame(size: size, in: area)
+            }
         case .custom:
-            return self.customFrame(size: size, in: area)
+            if let frame = self.settings.customFrame(for: size, using: self.screensService) {
+                return frame
+            }
         }
+        return NSRect(origin: self.frame.origin, size: size)
     }
 
     private func anchoredFrame(size: NSSize, in area: CGRect) -> NSRect {
@@ -250,88 +233,11 @@ final class KeyboardVisualizerWindow: NSWindow {
         return NSRect(x: x, y: y, width: size.width, height: size.height)
     }
 
-    private func customFrame(size: NSSize, in area: CGRect) -> NSRect {
-        KeyboardVisualizerAlignment.frame(
-            for: size,
-            atNormalized: self.customNormalizedPosition,
-            in: area,
-            horizontal: self.settings.effectiveHorizontalAlignment,
-            vertical: self.settings.customVerticalAlignment
-        )
-    }
-
-    private var customNormalizedPosition: CGPoint {
-        CGPoint(
-            x: self.settings.customPositionNormalizedX,
-            y: self.settings.customPositionNormalizedY
-        )
-    }
-
-    private func resolvedVisibleFrame() -> CGRect? {
-        self.screensService.visibleFrame(preferring: self.settings.screenID)
-    }
-
     private func alignmentOffset(free: CGFloat, alignment: KeyboardVisualizerAlignment) -> CGFloat {
         switch alignment {
         case .leading:  return 0
         case .center:   return free / 2
         case .trailing: return free
         }
-    }
-
-    private func horizontalOriginX(
-        for width: CGFloat,
-        layoutWidth: CGFloat,
-        alignment: KeyboardVisualizerAlignment,
-        customAnchorX: CGFloat?
-    ) -> CGFloat {
-        if let customAnchorX {
-            return self.settings.effectiveHorizontalAlignment.originX(
-                for: width,
-                anchoredAt: customAnchorX
-            )
-        }
-
-        return self.alignmentOffset(free: layoutWidth - width, alignment: alignment)
-    }
-
-    private func verticalOriginY(
-        for height: CGFloat,
-        layoutHeight: CGFloat,
-        alignment: KeyboardVisualizerAlignment,
-        customAnchorY: CGFloat?
-    ) -> CGFloat {
-        if let customAnchorY {
-            return self.settings.customVerticalAlignment.originY(
-                for: height,
-                anchoredAt: customAnchorY
-            )
-        }
-
-        return self.alignmentOffset(free: layoutHeight - height, alignment: alignment)
-    }
-
-    private func customVerticalAnchorX(in frame: NSRect) -> CGFloat? {
-        guard self.settings.placementMode == .custom, self.settings.stackAxis == .vertical else {
-            return nil
-        }
-        guard let area = self.resolvedVisibleFrame() else {
-            return nil
-        }
-
-        // Expressed in window coordinates, since it positions groups inside `rootView`.
-        return area.point(forNormalized: self.customNormalizedPosition).x - frame.minX
-    }
-
-    private func customHorizontalAnchorY(in frame: NSRect) -> CGFloat? {
-        guard self.settings.placementMode == .custom, self.settings.stackAxis == .horizontal else {
-            return nil
-        }
-        guard let area = self.resolvedVisibleFrame() else {
-            return nil
-        }
-
-        // Expressed in window coordinates, since it positions groups inside `rootView`.
-        return area.point(forNormalized: self.customNormalizedPosition).y - frame.minY
     }
 }

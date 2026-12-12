@@ -83,6 +83,9 @@
 "general.reset_all_settings_confirmation_button" = "設定をリセット";
 "general.reset_all_settings_cancel_button" = "キャンセル";
 
+"general.allow_url_automation" = "URLによる自動操作を許可";
+"general.allow_url_automation_subtitle" = "ほかのアプリやスクリプトが keyty:// リンクで入力表示を操作できるようにします。";
+
 /* Event capture */
 "event_tap.creation_failed" = "入力の検出を開始できませんでした。アクセシビリティへのアクセス権が必要です。";
 

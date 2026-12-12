@@ -17,8 +17,9 @@ extension MouseSettingsPaneViewModel {
         private var tintColorSelectionOverride: String?
 
         var enabled: Bool {
-            didSet {
-                self.settings.isEnabled = self.enabled
+            get { self.settings.isEnabled }
+            set {
+                self.settings.isEnabled = newValue
                 self.onChange?()
             }
         }
@@ -85,7 +86,6 @@ extension MouseSettingsPaneViewModel {
 
         init(settings: any PointerIconSettingsProtocol) {
             self.settings = settings
-            self.enabled = settings.isEnabled
             self.alwaysVisible = settings.alwaysVisible
             self.anchor = settings.anchor.rawValue
             self.offset = Double(settings.offset)

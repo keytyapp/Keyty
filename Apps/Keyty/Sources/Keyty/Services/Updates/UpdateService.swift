@@ -18,6 +18,7 @@ protocol UpdateService: AnyObject {
     var sendsSystemProfile: Bool { get set }
     var lastUpdateCheckDate: Date? { get }
 
+    func start()
     func checkForUpdates()
     func checkForUpdatesInBackground()
 }
@@ -49,6 +50,7 @@ private final class NoOpUpdateService: UpdateService {
 
     let lastUpdateCheckDate: Date? = nil
 
+    func start() {}
     func checkForUpdates() {}
 
     func checkForUpdatesInBackground() {}
@@ -60,7 +62,7 @@ private final class SparkleUpdateService: UpdateService {
 
     init() {
         self.controller = SPUStandardUpdaterController(
-            startingUpdater: true,
+            startingUpdater: false,
             updaterDelegate: nil,
             userDriverDelegate: nil
         )
@@ -78,6 +80,10 @@ private final class SparkleUpdateService: UpdateService {
 
     var lastUpdateCheckDate: Date? {
         self.controller.updater.lastUpdateCheckDate
+    }
+
+    func start() {
+        self.controller.startUpdater()
     }
 
     func checkForUpdates() {

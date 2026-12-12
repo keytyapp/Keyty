@@ -67,6 +67,22 @@ Keyty can be tuned from Settings to match your workflow and presentation style:
 - **Mouse:** Configure pointer rings and pointer icons, including visibility, shape, color, size, offset, background, and tint.
 - **Placement:** Pick the display, screen anchor, margin, and stacking direction.
 
+## Automation
+
+URL automation is enabled by default. You can turn off **Allow URL automation** in **Settings → General**.
+
+| URL | Effect |
+|---|---|
+| `keyty://visualizers/on` or `keyty://visualizers/off` | Sets the global visualization switch and keeps your keyboard and mouse overlay preferences. |
+| `keyty://keyboard-visualizer/on` or `keyty://keyboard-visualizer/off` | Sets the keyboard overlay preference. The keyboard overlay appears only when the global switch is on. |
+| `keyty://mouse-visualizer/ring/on` or `keyty://mouse-visualizer/ring/off` | Sets the Pointer Ring preference. |
+| `keyty://mouse-visualizer/icon/on` or `keyty://mouse-visualizer/icon/off` | Sets the Pointer Icon preference. |
+| `keyty://mouse-visualizer/ripples/on` or `keyty://mouse-visualizer/ripples/off` | Sets the Click Ripples preference. |
+
+Mouse overlays also require the global visualization switch to be on.
+
+In Raycast, run **Create Quicklink**, name it **Hide Keyty Visualizers**, and paste `keyty://visualizers/off` into the link field. In Apple Shortcuts, pass the same link to **Open URLs**. In a shell script, use `open -g 'keyty://visualizers/off'`.
+
 ## Installation
 
 ### GitHub

@@ -28,6 +28,10 @@ final class GeneralSettingsPaneViewModel: ObservableObject {
         didSet { self.appSettings.visibleAtLaunch = self.visibleAtLaunch }
     }
 
+    @Published var allowsURLAutomation: Bool {
+        didSet { self.appSettings.allowsURLAutomation = self.allowsURLAutomation }
+    }
+
     @Published var shortcutValidationMessage: String?
 
     init(
@@ -43,14 +47,16 @@ final class GeneralSettingsPaneViewModel: ObservableObject {
 
         self.isCapturing = captureController.isCapturing
         self.visibleAtLaunch = self.appSettings.visibleAtLaunch
+        self.allowsURLAutomation = self.appSettings.allowsURLAutomation
         self.shortcutValidationMessage = self.shortcutManager.shortcutValidationMessage
         self.shortcutManager.onShortcutValidationMessageChanged = { [weak self] message in
             self?.shortcutValidationMessage = message
         }
         captureController.isCapturingChanges
             .receive(on: DispatchQueue.main)
-            .sink { [weak self] isCapturing in
-                self?.isCapturing = isCapturing
+            .sink { [weak self] _ in
+                guard let self, self.isCapturing != self.captureController.isCapturing else { return }
+                self.isCapturing = self.captureController.isCapturing
             }
             .store(in: &self.cancellables)
     }
@@ -59,6 +65,7 @@ final class GeneralSettingsPaneViewModel: ObservableObject {
     func resetAllSettingsToDefaults() {
         self.onResetAllSettingsToDefaults()
         self.visibleAtLaunch = self.appSettings.visibleAtLaunch
+        self.allowsURLAutomation = self.appSettings.allowsURLAutomation
         self.shortcutValidationMessage = self.shortcutManager.shortcutValidationMessage
     }
 }

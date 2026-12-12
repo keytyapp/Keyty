@@ -83,6 +83,9 @@
 "general.reset_all_settings_confirmation_button" = "설정 재설정";
 "general.reset_all_settings_cancel_button" = "취소";
 
+"general.allow_url_automation" = "URL 자동화 허용";
+"general.allow_url_automation_subtitle" = "다른 앱과 스크립트가 keyty:// 링크로 입력 시각화를 제어하도록 허용합니다.";
+
 /* Event capture */
 "event_tap.creation_failed" = "이벤트 탭을 생성할 수 없습니다. 손쉬운 사용 권한이 필요합니다.";
 

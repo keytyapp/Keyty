@@ -83,6 +83,9 @@
 "general.reset_all_settings_confirmation_button" = "Instellingen resetten";
 "general.reset_all_settings_cancel_button" = "Annuleren";
 
+"general.allow_url_automation" = "URL-automatisering toestaan";
+"general.allow_url_automation_subtitle" = "Sta toe dat andere apps en scripts de visualisaties bedienen via keyty://-links.";
+
 /* Event capture */
 "event_tap.creation_failed" = "Kon geen invoergebeurtenis-tap maken. Toegankelijkheidstoestemming is vereist.";
 

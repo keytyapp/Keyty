@@ -83,6 +83,9 @@
 "general.reset_all_settings_confirmation_button" = "Ayarları Sıfırla";
 "general.reset_all_settings_cancel_button" = "İptal";
 
+"general.allow_url_automation" = "URL otomasyonuna izin ver";
+"general.allow_url_automation_subtitle" = "Diğer uygulamaların ve betiklerin keyty:// bağlantılarıyla görselleştirmeleri kontrol etmesine izin ver.";
+
 /* Event capture */
 "event_tap.creation_failed" = "Olay yakalayıcı oluşturulamadı. Erişilebilirlik izni gereklidir.";
 

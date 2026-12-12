@@ -83,6 +83,9 @@
 "general.reset_all_settings_confirmation_button" = "Restablecer ajustes";
 "general.reset_all_settings_cancel_button" = "Cancelar";
 
+"general.allow_url_automation" = "Permitir la automatización mediante URL";
+"general.allow_url_automation_subtitle" = "Permite que otras apps y scripts controlen las visualizaciones mediante enlaces keyty://.";
+
 /* Event capture */
 "event_tap.creation_failed" = "No se ha podido iniciar la captura de entradas. Se necesita el permiso de Accesibilidad.";
 

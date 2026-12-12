@@ -7,6 +7,7 @@
 //
 
 import AppKit
+import Combine
 import SwiftUI
 
 @MainActor
@@ -43,13 +44,14 @@ final class MouseSettingsPaneViewModel: ObservableObject {
     let ring: RingSection
     let ripples: RipplesSection
     let icon: IconSection
+    private var settingsObservation: AnyCancellable?
 
     init(
         ringVisualizer: PointerRingVisualizer,
-        ringSettings: any PointerRingSettingsProtocol,
+        ringSettings: any PointerRingSettingsProtocol & ReactiveSettings,
         ripplesVisualizer: PointerRipplesVisualizer,
-        ripplesSettings: any PointerRipplesSettingsProtocol,
-        iconSettings: any PointerIconSettingsProtocol
+        ripplesSettings: any PointerRipplesSettingsProtocol & ReactiveSettings,
+        iconSettings: any PointerIconSettingsProtocol & ReactiveSettings
     ) {
         self.ring = RingSection(
             visualizer: ringVisualizer,
@@ -68,6 +70,9 @@ final class MouseSettingsPaneViewModel: ObservableObject {
         self.ring.onChange = notifyChange
         self.ripples.onChange = notifyChange
         self.icon.onChange = notifyChange
+        self.settingsObservation = Publishers.Merge3(ringSettings.changes, ripplesSettings.changes, iconSettings.changes)
+            .receive(on: DispatchQueue.main)
+            .sink { _ in notifyChange() }
     }
 }
 

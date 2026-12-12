@@ -75,6 +75,8 @@
 "general.stop_capturing" = "Disable";
 "general.show_settings_at_launch" = "Show settings at launch";
 "general.show_settings_at_launch_subtitle" = "Reopen the settings window automatically when Keyty starts.";
+"general.allow_url_automation" = "Allow URL automation";
+"general.allow_url_automation_subtitle" = "Let other apps and scripts control visualizations using keyty:// links.";
 "general.reset_all_settings_title" = "Reset All Settings";
 "general.reset_all_settings_subtitle" = "Reset keyboard, mouse, display, app, and shortcut settings to their defaults.";
 "general.reset_all_settings_button" = "Reset";

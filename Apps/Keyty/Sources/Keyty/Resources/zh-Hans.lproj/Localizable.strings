@@ -83,6 +83,9 @@
 "general.reset_all_settings_confirmation_button" = "重置设置";
 "general.reset_all_settings_cancel_button" = "取消";
 
+"general.allow_url_automation" = "允许 URL 自动化";
+"general.allow_url_automation_subtitle" = "允许其他应用和脚本通过 keyty:// 链接控制可视化效果。";
+
 /* Event capture */
 "event_tap.creation_failed" = "无法开始监测输入。需要“辅助功能”权限。";
 

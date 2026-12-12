@@ -83,6 +83,9 @@
 "general.reset_all_settings_confirmation_button" = "Zresetuj ustawienia";
 "general.reset_all_settings_cancel_button" = "Anuluj";
 
+"general.allow_url_automation" = "Zezwalaj na automatyzację przez URL";
+"general.allow_url_automation_subtitle" = "Zezwól innym aplikacjom i skryptom na sterowanie wizualizacjami za pomocą odnośników keyty://.";
+
 /* Event capture */
 "event_tap.creation_failed" = "Nie udało się utworzyć przechwytywania zdarzeń. Wymagane jest uprawnienie Dostępność.";
 

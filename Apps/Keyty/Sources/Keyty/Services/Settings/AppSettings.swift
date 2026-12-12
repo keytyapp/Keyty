@@ -10,6 +10,7 @@ import Foundation
 
 protocol AppSettingsProtocol: AnyObject {
     var visibleAtLaunch: Bool { get set }
+    var allowsURLAutomation: Bool { get set }
 
     func registerDefaults()
     func resetToDefaults()
@@ -17,6 +18,7 @@ protocol AppSettingsProtocol: AnyObject {
 
 final class AppSettings: AppSettingsProtocol, HasSettingsStore {
     static let visibleAtLaunchKey = "alwaysShowSettings"
+    static let allowsURLAutomationKey = "allowsURLAutomation"
 
     let store: KeyValueStore
 
@@ -26,6 +28,9 @@ final class AppSettings: AppSettingsProtocol, HasSettingsStore {
 
     @Stored(.bool(AppSettings.visibleAtLaunchKey, default: true))
     var visibleAtLaunch: Bool
+
+    @Stored(.bool(AppSettings.allowsURLAutomationKey, default: true))
+    var allowsURLAutomation: Bool
 
     func registerDefaults() {
         self.registerStoredDefaults()

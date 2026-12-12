@@ -7,6 +7,7 @@
 //
 
 import AppKit
+import Combine
 import XCTest
 @testable import Keyty
 
@@ -104,6 +105,23 @@ final class MouseSettingsPaneViewModelTests: XCTestCase {
         self.model.ripples.enabled = true
 
         XCTAssertTrue(self.ripplesSettings.isEnabled)
+    }
+
+    func testExternalEnableChangesRefreshMouseSettings() async {
+        let changed = self.expectation(description: "Mouse Settings refreshes")
+        let observation = self.model.objectWillChange.first().sink { _ in
+            changed.fulfill()
+        }
+
+        self.ringSettings.isEnabled = true
+        self.iconSettings.isEnabled = true
+        self.ripplesSettings.isEnabled = true
+
+        await self.fulfillment(of: [changed], timeout: 1)
+        XCTAssertTrue(self.model.ring.enabled)
+        XCTAssertTrue(self.model.icon.enabled)
+        XCTAssertTrue(self.model.ripples.enabled)
+        withExtendedLifetime(observation) {}
     }
 
     func testRipplesDurationIsClampedToItsRangeBeforeReachingSettings() {

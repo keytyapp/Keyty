@@ -10,7 +10,7 @@ extension CaptureController {
     /// Events that drive capture lifecycle transitions.
     enum Trigger {
         case appStarted
-        case userEnabledCapture
+        case userEnabledCapture(requestsPermission: Bool)
         case userDisabledCapture
         case permissionChanged
     }

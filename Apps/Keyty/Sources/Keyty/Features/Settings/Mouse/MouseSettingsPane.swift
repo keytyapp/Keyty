@@ -17,10 +17,10 @@ struct MouseSettingsPane: View {
 
     init(
         pointerRingVisualizer: PointerRingVisualizer,
-        pointerRingSettings: any PointerRingSettingsProtocol,
+        pointerRingSettings: any PointerRingSettingsProtocol & ReactiveSettings,
         pointerRipplesVisualizer: PointerRipplesVisualizer,
-        pointerRipplesSettings: any PointerRipplesSettingsProtocol,
-        pointerIconSettings: any PointerIconSettingsProtocol
+        pointerRipplesSettings: any PointerRipplesSettingsProtocol & ReactiveSettings,
+        pointerIconSettings: any PointerIconSettingsProtocol & ReactiveSettings
     ) {
         _model = StateObject(wrappedValue: MouseSettingsPaneViewModel(
             ringVisualizer: pointerRingVisualizer,

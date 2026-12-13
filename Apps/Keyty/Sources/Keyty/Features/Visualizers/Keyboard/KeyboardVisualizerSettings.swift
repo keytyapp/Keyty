@@ -282,7 +282,7 @@ final class KeyboardVisualizerSettings: KeyboardVisualizerSettingsProtocol, HasS
 
     /// Coordinate space of `customPositionNormalizedX`/`Y`; set to `.fullDisplay` by `applyCustomPlacement`.
     @Stored(.enum(KeyboardVisualizerSettingsKeys.coordinateSpace, default: .visibleFrame))
-    private(set) var coordinateSpace: CoordinateSpace {
+    var coordinateSpace: CoordinateSpace {
         didSet { self.placementChangesSubject.send(()) }
     }
 

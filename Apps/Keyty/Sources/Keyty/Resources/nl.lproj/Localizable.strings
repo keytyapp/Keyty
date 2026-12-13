@@ -67,7 +67,8 @@
 "general.capture_input" = "Invoervisualisaties weergeven";
 "general.capture_input_subtitle" = "Alle invoervisualisaties weergeven of verbergen.";
 "general.shortcut_section_title" = "Sneltoets";
-"general.settings_section_title" = "Instellingen";
+"general.automation_section_title" = "Automatisering";
+"general.backup_and_reset_section_title" = "Reservekopie en herstel";
 "general.toggle_capturing_label" = "Registratie in- of uitschakelen";
 "general.toggle_capturing_subtitle" = "Algemene sneltoets om de registratie overal te starten of te stoppen.";
 "general.shortcut_validation_fallback" = "Deze sneltoets kan niet worden gebruikt.";
@@ -271,3 +272,14 @@
 "update.last_checked_label" = "Laatst gecontroleerd";
 "update.never" = "Nooit";
 "update.check_now_button" = "Controleer op updates";
+
+/* Settings backup */
+"backup.title" = "Reservekopie van instellingen";
+"backup.subtitle" = "Bewaar je instellingen in een bestand of herstel ze vanuit een reservekopie.";
+"backup.import_button" = "Importeer…";
+"backup.export_button" = "Exporteer…";
+"backup.confirm_title" = "Instellingen importeren?";
+"backup.confirm_message" = "De instellingen in het bestand worden vervangen.";
+"backup.apply" = "Importeer";
+"backup.invalid" = "Dit bestand is geen geldige reservekopie van de Keyty-instellingen.";
+"backup.unsupported_version" = "Deze versie van de reservekopie wordt niet ondersteund.";

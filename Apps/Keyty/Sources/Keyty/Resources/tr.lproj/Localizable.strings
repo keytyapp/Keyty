@@ -67,7 +67,8 @@
 "general.capture_input" = "Girdi görselleştirmelerini göster";
 "general.capture_input_subtitle" = "Tüm girdi görselleştirmelerini gösterin veya gizleyin.";
 "general.shortcut_section_title" = "Kestirme";
-"general.settings_section_title" = "Ayarlar";
+"general.automation_section_title" = "Otomasyon";
+"general.backup_and_reset_section_title" = "Yedekleme ve sıfırlama";
 "general.toggle_capturing_label" = "Yakalamayı aç/kapat";
 "general.toggle_capturing_subtitle" = "Yakalamayı her yerden başlatmak veya durdurmak için kullanılan genel kestirme.";
 "general.shortcut_validation_fallback" = "Bu kestirme kullanılamaz.";
@@ -272,3 +273,14 @@
 "update.last_checked_label" = "Son denetleme";
 "update.never" = "Asla";
 "update.check_now_button" = "Güncellemeleri Denetle";
+
+/* Settings backup */
+"backup.title" = "Ayar yedeği";
+"backup.subtitle" = "Ayarlarınızı bir dosyaya kaydedin veya yedekten geri yükleyin.";
+"backup.import_button" = "İçe aktar…";
+"backup.export_button" = "Dışa aktar…";
+"backup.confirm_title" = "Ayarlar içe aktarılsın mı?";
+"backup.confirm_message" = "Dosyada bulunan ayarlar mevcut değerlerin yerini alacak.";
+"backup.apply" = "İçe aktar";
+"backup.invalid" = "Bu dosya geçerli bir Keyty ayar yedeği değil.";
+"backup.unsupported_version" = "Bu yedek biçiminin sürümü desteklenmiyor.";

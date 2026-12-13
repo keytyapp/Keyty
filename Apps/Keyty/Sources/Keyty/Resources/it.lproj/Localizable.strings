@@ -67,7 +67,8 @@
 "general.capture_input" = "Mostra visualizzazioni degli input";
 "general.capture_input_subtitle" = "Mostra o nasconde tutte le visualizzazioni degli input.";
 "general.shortcut_section_title" = "Abbreviazione";
-"general.settings_section_title" = "Impostazioni";
+"general.automation_section_title" = "Automazione";
+"general.backup_and_reset_section_title" = "Backup e ripristino";
 "general.toggle_capturing_label" = "Attiva/disattiva acquisizione";
 "general.toggle_capturing_subtitle" = "Abbreviazione globale per avviare o interrompere l'acquisizione da qualsiasi punto.";
 "general.shortcut_validation_fallback" = "Questa abbreviazione non può essere usata.";
@@ -272,3 +273,14 @@
 "update.last_checked_label" = "Ultima verifica";
 "update.never" = "Mai";
 "update.check_now_button" = "Verifica aggiornamenti";
+
+/* Settings backup */
+"backup.title" = "Backup delle impostazioni";
+"backup.subtitle" = "Salva le impostazioni in un file o ripristinale da un backup.";
+"backup.import_button" = "Importa…";
+"backup.export_button" = "Esporta…";
+"backup.confirm_title" = "Importare le impostazioni?";
+"backup.confirm_message" = "Le impostazioni incluse nel file verranno sostituite.";
+"backup.apply" = "Importa";
+"backup.invalid" = "Il file non è un backup valido delle impostazioni di Keyty.";
+"backup.unsupported_version" = "Questa versione del formato di backup non è supportata.";

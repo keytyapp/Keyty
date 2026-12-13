@@ -67,7 +67,8 @@
 "general.capture_input" = "입력 시각화 표시";
 "general.capture_input_subtitle" = "모든 입력 시각화를 표시하거나 숨깁니다.";
 "general.shortcut_section_title" = "단축키";
-"general.settings_section_title" = "설정";
+"general.automation_section_title" = "자동화";
+"general.backup_and_reset_section_title" = "백업 및 재설정";
 "general.toggle_capturing_label" = "캡처 전환";
 "general.toggle_capturing_subtitle" = "어디서든 캡처 시작 또는 중지를 할 수 있는 전역 단축키입니다.";
 "general.shortcut_validation_fallback" = "이 단축키는 사용할 수 없습니다.";
@@ -272,3 +273,14 @@
 "update.last_checked_label" = "마지막 확인";
 "update.never" = "안 함";
 "update.check_now_button" = "업데이트 확인";
+
+/* Settings backup */
+"backup.title" = "설정 백업";
+"backup.subtitle" = "설정을 파일에 저장하거나 백업에서 복원합니다.";
+"backup.import_button" = "가져오기…";
+"backup.export_button" = "내보내기…";
+"backup.confirm_title" = "설정을 가져올까요?";
+"backup.confirm_message" = "파일에 포함된 설정을 덮어씁니다.";
+"backup.apply" = "가져오기";
+"backup.invalid" = "유효한 Keyty 설정 백업 파일이 아닙니다.";
+"backup.unsupported_version" = "지원하지 않는 백업 형식 버전입니다.";

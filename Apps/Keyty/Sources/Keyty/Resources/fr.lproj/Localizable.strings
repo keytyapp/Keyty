@@ -74,7 +74,8 @@
 "general.stop_capturing" = "Désactiver";
 "general.show_settings_at_launch" = "Afficher les réglages au démarrage";
 "general.show_settings_at_launch_subtitle" = "Rouvrir automatiquement la fenêtre des réglages au démarrage de Keyty.";
-"general.settings_section_title" = "Réglages";
+"general.automation_section_title" = "Automatisation";
+"general.backup_and_reset_section_title" = "Sauvegarde et réinitialisation";
 "general.reset_all_settings_title" = "Réinitialiser tous les réglages";
 "general.reset_all_settings_subtitle" = "Réinitialise les réglages du clavier, de la souris, de l’affichage, de l’app et des raccourcis à leurs valeurs par défaut.";
 "general.reset_all_settings_button" = "Réinitialiser";
@@ -271,3 +272,14 @@
 "update.last_checked_label" = "Dernière vérification";
 "update.never" = "Jamais";
 "update.check_now_button" = "Rechercher les mises à jour";
+
+/* Settings backup */
+"backup.title" = "Sauvegarde des réglages";
+"backup.subtitle" = "Enregistrez vos réglages dans un fichier ou restaurez-les à partir d’une sauvegarde.";
+"backup.import_button" = "Importer…";
+"backup.export_button" = "Exporter…";
+"backup.confirm_title" = "Importer les réglages ?";
+"backup.confirm_message" = "Les réglages inclus dans le fichier seront remplacés.";
+"backup.apply" = "Importer";
+"backup.invalid" = "Ce fichier ne contient pas de sauvegarde valide des réglages de Keyty.";
+"backup.unsupported_version" = "Cette version du format de sauvegarde n’est pas prise en charge.";

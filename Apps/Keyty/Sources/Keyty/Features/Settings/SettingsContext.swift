@@ -16,6 +16,7 @@ final class SettingsContext {
     let permissionsService: any PermissionsService
     let updateService: any UpdateService
     let placementCoordinator: any KeyboardVisualizerPlacementCoordinating
+    let settingsBackupService: any SettingsBackupService
 
     var appSettings: any AppSettingsProtocol { self.settings.appSettings }
     var pointerRingSettings: any PointerRingSettingsProtocol & ReactiveSettings { self.settings.pointerRingSettings }
@@ -41,9 +42,11 @@ final class SettingsContext {
         self.permissionsService = permissionsService
         self.updateService = updateService
         self.placementCoordinator = placementCoordinator
+        self.settingsBackupService = JSONSettingsBackupService(settings: settings, shortcutManager: shortcutManager)
     }
 
     func resetAllSettingsToDefaults() {
         self.settings.resetAllSettingsToDefaults()
+        self.shortcutManager.reloadFromSettings()
     }
 }

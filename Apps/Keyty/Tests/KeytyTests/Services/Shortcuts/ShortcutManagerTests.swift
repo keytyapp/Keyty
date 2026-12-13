@@ -96,6 +96,17 @@ final class ShortcutManagerTests: XCTestCase {
         XCTAssertEqual(self.manager.toggleCapturingShortcut, ShortcutArchiver.defaultShortcut())
     }
 
+    func testReloadAfterImportReplacesActiveShortcutAndMenuItem() throws {
+        let shortcut = Shortcut(code: .ansiB, modifierFlags: [.control, .shift], characters: nil, charactersIgnoringModifiers: nil)
+        self.settings.capturingHotKeyData = try ShortcutArchiver.data(for: shortcut)
+        self.manager.reloadFromSettings()
+
+        XCTAssertEqual(self.manager.toggleCapturingShortcut, shortcut)
+        XCTAssertEqual(self.globalShortcutMonitor.removedActions.count, 1)
+        XCTAssertEqual(self.globalShortcutMonitor.addedActions.last?.shortcut, shortcut)
+        XCTAssertEqual(self.menuItemPresenter.displayedShortcuts.last, shortcut)
+    }
+
     func testRegistersGlobalShortcutAtStartup() {
         XCTAssertEqual(self.globalShortcutMonitor.addedActions.count, 1)
         XCTAssertEqual(self.globalShortcutMonitor.addedActions.first?.shortcut, ShortcutArchiver.defaultShortcut())

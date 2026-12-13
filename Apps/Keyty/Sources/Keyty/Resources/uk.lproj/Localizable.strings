@@ -74,7 +74,8 @@
 "general.stop_capturing" = "Вимкнути";
 "general.show_settings_at_launch" = "Показувати параметри після запуску";
 "general.show_settings_at_launch_subtitle" = "Автоматично відкривати вікно параметрів після запуску Keyty.";
-"general.settings_section_title" = "Параметри";
+"general.automation_section_title" = "Автоматизація";
+"general.backup_and_reset_section_title" = "Резервне копіювання та скидання";
 "general.reset_all_settings_title" = "Скинути всі параметри";
 "general.reset_all_settings_subtitle" = "Скидає параметри клавіатури, миші, дисплея, програми та клавіатурних скорочень до стандартних значень.";
 "general.reset_all_settings_button" = "Скинути";
@@ -271,3 +272,14 @@
 "update.last_checked_label" = "Остання перевірка";
 "update.never" = "Ніколи";
 "update.check_now_button" = "Перевірити оновлення";
+
+/* Settings backup */
+"backup.title" = "Резервна копія налаштувань";
+"backup.subtitle" = "Збережіть налаштування у файл або відновіть їх із резервної копії.";
+"backup.import_button" = "Імпортувати…";
+"backup.export_button" = "Експортувати…";
+"backup.confirm_title" = "Імпортувати налаштування?";
+"backup.confirm_message" = "Це замінить налаштування, які містяться у файлі.";
+"backup.apply" = "Імпортувати";
+"backup.invalid" = "Файл не є дійсною резервною копією налаштувань Keyty.";
+"backup.unsupported_version" = "Ця версія формату резервної копії не підтримується.";

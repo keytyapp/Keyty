@@ -16,12 +16,14 @@ struct GeneralSettingsPane: View {
         shortcutManager: ShortcutManager,
         captureController: CaptureController,
         appSettings: any AppSettingsProtocol,
+        settingsBackupService: any SettingsBackupService,
         onResetAllSettingsToDefaults: @escaping @MainActor () -> Void
     ) {
         _model = StateObject(wrappedValue: GeneralSettingsPaneViewModel(
             shortcutManager: shortcutManager,
             captureController: captureController,
             appSettings: appSettings,
+            settingsBackupService: settingsBackupService,
             onResetAllSettingsToDefaults: onResetAllSettingsToDefaults
         ))
     }
@@ -75,7 +77,7 @@ struct GeneralSettingsPane: View {
                 }
             }
 
-            SettingsSectionView(title: L10n.General.settingsSectionTitle) {
+            SettingsSectionView(title: L10n.General.automationSectionTitle) {
                 SettingsControlRow(
                     title: L10n.General.allowUrlAutomation,
                     subtitle: L10n.General.allowUrlAutomationSubtitle
@@ -86,6 +88,13 @@ struct GeneralSettingsPane: View {
                         .toggleStyle(.switch)
                         .controlSize(.small)
                 }
+            }
+
+            SettingsSectionView(title: L10n.General.backupAndResetSectionTitle) {
+                SettingsBackupRow(
+                    onImport: { self.model.importSettings() },
+                    onExport: { self.model.exportSettings() }
+                )
 
                 Divider()
 

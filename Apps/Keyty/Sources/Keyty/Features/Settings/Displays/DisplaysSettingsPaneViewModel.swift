@@ -136,6 +136,17 @@ final class DisplaysSettingsPaneViewModel: ObservableObject {
             .receive(on: RunLoop.main)
             .sink { [weak self, weak keyboardVisualizerSettings] in
                 guard let self, let keyboardVisualizerSettings else { return }
+                if self.selectedAnchor != keyboardVisualizerSettings.anchor {
+                    self.selectedAnchor = keyboardVisualizerSettings.anchor
+                }
+                if self.placementMode != keyboardVisualizerSettings.placementMode {
+                    self.placementMode = keyboardVisualizerSettings.placementMode
+                }
+                if self.windowPadding != Double(keyboardVisualizerSettings.windowPadding) {
+                    self.windowPadding = Double(keyboardVisualizerSettings.windowPadding)
+                }
+                self.customPositionNormalizedX = Double(keyboardVisualizerSettings.customPositionNormalizedX)
+                self.customPositionNormalizedY = Double(keyboardVisualizerSettings.customPositionNormalizedY)
                 self.stackAxis = keyboardVisualizerSettings.stackAxis
                 self.scale = Double(keyboardVisualizerSettings.scale)
                 self.customHorizontalAlignment = keyboardVisualizerSettings.customHorizontalAlignment

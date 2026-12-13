@@ -74,7 +74,8 @@
 "general.stop_capturing" = "停用";
 "general.show_settings_at_launch" = "启动时显示设置";
 "general.show_settings_at_launch_subtitle" = "Keyty 启动时自动重新打开设置窗口。";
-"general.settings_section_title" = "设置";
+"general.automation_section_title" = "自动化";
+"general.backup_and_reset_section_title" = "备份与重置";
 "general.reset_all_settings_title" = "重置所有设置";
 "general.reset_all_settings_subtitle" = "将键盘、鼠标、显示、应用和快捷键设置恢复为默认值。";
 "general.reset_all_settings_button" = "重置";
@@ -271,3 +272,14 @@
 "update.last_checked_label" = "上次检查";
 "update.never" = "从不";
 "update.check_now_button" = "检查更新";
+
+/* Settings backup */
+"backup.title" = "设置备份";
+"backup.subtitle" = "将设置保存到文件，或从备份中恢复设置。";
+"backup.import_button" = "导入…";
+"backup.export_button" = "导出…";
+"backup.confirm_title" = "导入设置？";
+"backup.confirm_message" = "将替换文件中包含的设置。";
+"backup.apply" = "导入";
+"backup.invalid" = "此文件不是有效的 Keyty 设置备份。";
+"backup.unsupported_version" = "不支持此备份格式版本。";

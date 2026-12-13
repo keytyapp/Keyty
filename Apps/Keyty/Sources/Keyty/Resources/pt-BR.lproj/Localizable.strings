@@ -67,7 +67,8 @@
 "general.capture_input" = "Mostrar visualizações de entrada";
 "general.capture_input_subtitle" = "Mostrar ou ocultar todas as visualizações de entrada.";
 "general.shortcut_section_title" = "Atalho";
-"general.settings_section_title" = "Ajustes";
+"general.automation_section_title" = "Automação";
+"general.backup_and_reset_section_title" = "Backup e redefinição";
 "general.toggle_capturing_label" = "Alternar captura";
 "general.toggle_capturing_subtitle" = "Atalho global usado para iniciar ou parar a captura de qualquer lugar.";
 "general.shortcut_validation_fallback" = "Este atalho não pode ser usado.";
@@ -271,3 +272,14 @@
 "update.last_checked_label" = "Última verificação";
 "update.never" = "Nunca";
 "update.check_now_button" = "Verificar Atualizações";
+
+/* Settings backup */
+"backup.title" = "Backup dos ajustes";
+"backup.subtitle" = "Salve seus ajustes em um arquivo ou restaure-os de um backup.";
+"backup.import_button" = "Importar…";
+"backup.export_button" = "Exportar…";
+"backup.confirm_title" = "Importar ajustes?";
+"backup.confirm_message" = "Os ajustes incluídos no arquivo serão substituídos.";
+"backup.apply" = "Importar";
+"backup.invalid" = "Este arquivo não é um backup válido dos ajustes do Keyty.";
+"backup.unsupported_version" = "Esta versão do formato de backup não é compatível.";

@@ -18,6 +18,16 @@ final class InMemoryKeyValueStore: KeyValueStore {
         self.changesSubject.eraseToAnyPublisher()
     }
 
+    /// Keys that have a registered default.
+    var registeredKeys: Set<String> {
+        Set(self.registeredDefaults.keys)
+    }
+
+    /// Keys that currently hold an explicitly written value.
+    var storedKeys: Set<String> {
+        Set(self.values.keys)
+    }
+
     func object(forKey key: String) -> Any? {
         self.values[key] ?? self.registeredDefaults[key]
     }

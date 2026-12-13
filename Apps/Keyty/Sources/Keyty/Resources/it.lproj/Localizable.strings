@@ -67,7 +67,8 @@
 "general.capture_input" = "Mostra visualizzazioni degli input";
 "general.capture_input_subtitle" = "Mostra o nasconde tutte le visualizzazioni degli input.";
 "general.shortcut_section_title" = "Abbreviazione";
-"general.settings_section_title" = "Impostazioni";
+"general.automation_section_title" = "Automazione";
+"general.backup_and_reset_section_title" = "Backup e ripristino";
 "general.toggle_capturing_label" = "Attiva/disattiva acquisizione";
 "general.toggle_capturing_subtitle" = "Abbreviazione globale per avviare o interrompere l'acquisizione da qualsiasi punto.";
 "general.shortcut_validation_fallback" = "Questa abbreviazione non può essere usata.";

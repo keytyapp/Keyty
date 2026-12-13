@@ -74,7 +74,8 @@
 "general.stop_capturing" = "Desactivar";
 "general.show_settings_at_launch" = "Mostrar los ajustes al iniciar";
 "general.show_settings_at_launch_subtitle" = "Volver a abrir automáticamente la ventana de ajustes al iniciar Keyty.";
-"general.settings_section_title" = "Ajustes";
+"general.automation_section_title" = "Automatización";
+"general.backup_and_reset_section_title" = "Copia de seguridad y restablecimiento";
 "general.reset_all_settings_title" = "Restablecer todos los ajustes";
 "general.reset_all_settings_subtitle" = "Restablece la configuración de teclado, ratón, pantalla, aplicación y atajos a sus valores predeterminados.";
 "general.reset_all_settings_button" = "Restablecer";

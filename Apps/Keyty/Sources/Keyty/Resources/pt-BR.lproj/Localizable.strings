@@ -67,7 +67,8 @@
 "general.capture_input" = "Mostrar visualizações de entrada";
 "general.capture_input_subtitle" = "Mostrar ou ocultar todas as visualizações de entrada.";
 "general.shortcut_section_title" = "Atalho";
-"general.settings_section_title" = "Ajustes";
+"general.automation_section_title" = "Automação";
+"general.backup_and_reset_section_title" = "Backup e redefinição";
 "general.toggle_capturing_label" = "Alternar captura";
 "general.toggle_capturing_subtitle" = "Atalho global usado para iniciar ou parar a captura de qualquer lugar.";
 "general.shortcut_validation_fallback" = "Este atalho não pode ser usado.";

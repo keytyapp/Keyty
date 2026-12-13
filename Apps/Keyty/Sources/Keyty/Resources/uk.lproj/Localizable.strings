@@ -74,7 +74,8 @@
 "general.stop_capturing" = "Вимкнути";
 "general.show_settings_at_launch" = "Показувати параметри після запуску";
 "general.show_settings_at_launch_subtitle" = "Автоматично відкривати вікно параметрів після запуску Keyty.";
-"general.settings_section_title" = "Параметри";
+"general.automation_section_title" = "Автоматизація";
+"general.backup_and_reset_section_title" = "Резервне копіювання та скидання";
 "general.reset_all_settings_title" = "Скинути всі параметри";
 "general.reset_all_settings_subtitle" = "Скидає параметри клавіатури, миші, дисплея, програми та клавіатурних скорочень до стандартних значень.";
 "general.reset_all_settings_button" = "Скинути";

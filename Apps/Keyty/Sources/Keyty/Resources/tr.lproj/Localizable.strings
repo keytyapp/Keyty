@@ -67,7 +67,8 @@
 "general.capture_input" = "Girdi görselleştirmelerini göster";
 "general.capture_input_subtitle" = "Tüm girdi görselleştirmelerini gösterin veya gizleyin.";
 "general.shortcut_section_title" = "Kestirme";
-"general.settings_section_title" = "Ayarlar";
+"general.automation_section_title" = "Otomasyon";
+"general.backup_and_reset_section_title" = "Yedekleme ve sıfırlama";
 "general.toggle_capturing_label" = "Yakalamayı aç/kapat";
 "general.toggle_capturing_subtitle" = "Yakalamayı her yerden başlatmak veya durdurmak için kullanılan genel kestirme.";
 "general.shortcut_validation_fallback" = "Bu kestirme kullanılamaz.";

@@ -74,7 +74,8 @@
 "general.stop_capturing" = "無効にする";
 "general.show_settings_at_launch" = "起動時に設定を表示";
 "general.show_settings_at_launch_subtitle" = "Keytyの起動時に設定ウインドウを自動的に開きます。";
-"general.settings_section_title" = "設定";
+"general.automation_section_title" = "オートメーション";
+"general.backup_and_reset_section_title" = "バックアップとリセット";
 "general.reset_all_settings_title" = "すべての設定をリセット";
 "general.reset_all_settings_subtitle" = "キーボード、マウス、ディスプレイ、アプリ、ショートカットの設定をデフォルトに戻します。";
 "general.reset_all_settings_button" = "リセット";

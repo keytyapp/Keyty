@@ -74,7 +74,8 @@
 "general.stop_capturing" = "Deaktivieren";
 "general.show_settings_at_launch" = "Einstellungen beim Start anzeigen";
 "general.show_settings_at_launch_subtitle" = "Das Einstellungsfenster beim Start von Keyty automatisch wieder öffnen.";
-"general.settings_section_title" = "Einstellungen";
+"general.automation_section_title" = "Automatisierung";
+"general.backup_and_reset_section_title" = "Sichern und Zurücksetzen";
 "general.reset_all_settings_title" = "Alle Einstellungen zurücksetzen";
 "general.reset_all_settings_subtitle" = "Tastatur-, Maus-, Anzeige-, App- und Tastaturkurzbefehl-Einstellungen auf die Standardwerte zurücksetzen.";
 "general.reset_all_settings_button" = "Zurücksetzen";

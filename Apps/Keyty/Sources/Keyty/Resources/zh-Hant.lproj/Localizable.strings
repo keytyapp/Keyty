@@ -74,7 +74,8 @@
 "general.stop_capturing" = "停用";
 "general.show_settings_at_launch" = "啟動時顯示設定";
 "general.show_settings_at_launch_subtitle" = "Keyty 啟動時自動重新打開設定視窗。";
-"general.settings_section_title" = "設定";
+"general.automation_section_title" = "自動化";
+"general.backup_and_reset_section_title" = "備份與重置";
 "general.reset_all_settings_title" = "重設所有設定";
 "general.reset_all_settings_subtitle" = "將鍵盤、滑鼠、顯示、應用程式和快速鍵設定還原為預設值。";
 "general.reset_all_settings_button" = "重設";

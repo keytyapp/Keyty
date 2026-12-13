@@ -271,3 +271,14 @@
 "update.last_checked_label" = "前回の確認";
 "update.never" = "なし";
 "update.check_now_button" = "アップデートを確認";
+
+/* Settings backup */
+"backup.title" = "設定のバックアップ";
+"backup.subtitle" = "設定をファイルに保存したり、バックアップから復元したりできます。";
+"backup.import_button" = "読み込む…";
+"backup.export_button" = "書き出す…";
+"backup.confirm_title" = "設定を読み込みますか？";
+"backup.confirm_message" = "ファイルに含まれる設定が置き換えられます。";
+"backup.apply" = "読み込む";
+"backup.invalid" = "このファイルは有効な Keyty 設定バックアップではありません。";
+"backup.unsupported_version" = "このバックアップ形式のバージョンには対応していません。";

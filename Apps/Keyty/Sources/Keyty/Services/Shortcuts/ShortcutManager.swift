@@ -71,6 +71,16 @@ final class ShortcutManager: NSObject {
         recorder.objectValue = self.toggleCapturingShortcut
     }
 
+    func validationMessage(for shortcut: Shortcut) -> String? {
+        self.shortcutValidator.validationMessage(for: shortcut)
+    }
+
+    func reloadFromSettings() {
+        self._toggleCapturingShortcut = self.shortcutFromSettings()
+        self.refreshMenuItems()
+        self.refreshGlobalShortcutIfNeeded()
+    }
+
     func refreshMenuItems() {
         self.menuItemPresenter.displayShortcut(self.toggleCapturingShortcut)
     }

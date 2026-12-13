@@ -271,3 +271,14 @@
 "update.last_checked_label" = "Última comprobación";
 "update.never" = "Nunca";
 "update.check_now_button" = "Buscar actualizaciones";
+
+/* Settings backup */
+"backup.title" = "Copia de los ajustes";
+"backup.subtitle" = "Guarda tus ajustes en un archivo o restáuralos desde una copia de seguridad.";
+"backup.import_button" = "Importar…";
+"backup.export_button" = "Exportar…";
+"backup.confirm_title" = "¿Importar los ajustes?";
+"backup.confirm_message" = "Se reemplazarán los ajustes incluidos en el archivo.";
+"backup.apply" = "Importar";
+"backup.invalid" = "El archivo no es una copia válida de los ajustes de Keyty.";
+"backup.unsupported_version" = "La versión del formato de esta copia no es compatible.";

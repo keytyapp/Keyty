@@ -293,3 +293,14 @@
 "update.last_checked_label" = "Last checked";
 "update.never" = "Never";
 "update.check_now_button" = "Check for Updates";
+
+/* Settings backup */
+"backup.title" = "Settings backup";
+"backup.subtitle" = "Save your settings to a file or restore them from a backup.";
+"backup.import_button" = "Import…";
+"backup.export_button" = "Export…";
+"backup.confirm_title" = "Import settings?";
+"backup.confirm_message" = "This will replace the preferences included in the file.";
+"backup.apply" = "Import";
+"backup.invalid" = "This file is not a valid Keyty settings backup.";
+"backup.unsupported_version" = "This settings backup uses an unsupported format version.";

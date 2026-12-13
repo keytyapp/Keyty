@@ -271,3 +271,14 @@
 "update.last_checked_label" = "Laatst gecontroleerd";
 "update.never" = "Nooit";
 "update.check_now_button" = "Controleer op updates";
+
+/* Settings backup */
+"backup.title" = "Reservekopie van instellingen";
+"backup.subtitle" = "Bewaar je instellingen in een bestand of herstel ze vanuit een reservekopie.";
+"backup.import_button" = "Importeer…";
+"backup.export_button" = "Exporteer…";
+"backup.confirm_title" = "Instellingen importeren?";
+"backup.confirm_message" = "De instellingen in het bestand worden vervangen.";
+"backup.apply" = "Importeer";
+"backup.invalid" = "Dit bestand is geen geldige reservekopie van de Keyty-instellingen.";
+"backup.unsupported_version" = "Deze versie van de reservekopie wordt niet ondersteund.";

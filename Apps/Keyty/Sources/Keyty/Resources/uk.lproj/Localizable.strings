@@ -271,3 +271,14 @@
 "update.last_checked_label" = "Остання перевірка";
 "update.never" = "Ніколи";
 "update.check_now_button" = "Перевірити оновлення";
+
+/* Settings backup */
+"backup.title" = "Резервна копія налаштувань";
+"backup.subtitle" = "Збережіть налаштування у файл або відновіть їх із резервної копії.";
+"backup.import_button" = "Імпортувати…";
+"backup.export_button" = "Експортувати…";
+"backup.confirm_title" = "Імпортувати налаштування?";
+"backup.confirm_message" = "Це замінить налаштування, які містяться у файлі.";
+"backup.apply" = "Імпортувати";
+"backup.invalid" = "Файл не є дійсною резервною копією налаштувань Keyty.";
+"backup.unsupported_version" = "Ця версія формату резервної копії не підтримується.";

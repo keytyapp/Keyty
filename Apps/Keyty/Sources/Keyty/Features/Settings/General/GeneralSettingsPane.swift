@@ -16,12 +16,14 @@ struct GeneralSettingsPane: View {
         shortcutManager: ShortcutManager,
         captureController: CaptureController,
         appSettings: any AppSettingsProtocol,
+        settingsBackupService: any SettingsBackupService,
         onResetAllSettingsToDefaults: @escaping @MainActor () -> Void
     ) {
         _model = StateObject(wrappedValue: GeneralSettingsPaneViewModel(
             shortcutManager: shortcutManager,
             captureController: captureController,
             appSettings: appSettings,
+            settingsBackupService: settingsBackupService,
             onResetAllSettingsToDefaults: onResetAllSettingsToDefaults
         ))
     }
@@ -86,6 +88,13 @@ struct GeneralSettingsPane: View {
                         .toggleStyle(.switch)
                         .controlSize(.small)
                 }
+
+                Divider()
+
+                SettingsBackupRow(
+                    onImport: { self.model.importSettings() },
+                    onExport: { self.model.exportSettings() }
+                )
 
                 Divider()
 

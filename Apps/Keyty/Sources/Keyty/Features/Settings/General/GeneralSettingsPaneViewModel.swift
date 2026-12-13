@@ -14,6 +14,8 @@ final class GeneralSettingsPaneViewModel: ObservableObject {
 
     private let captureController: CaptureController
     private let appSettings: any AppSettingsProtocol
+    private let settingsBackupService: any SettingsBackupService
+    private let backupDialogs: any SettingsBackupDialogPresenting
     private let onResetAllSettingsToDefaults: @MainActor () -> Void
     private var cancellables = Set<AnyCancellable>()
 
@@ -38,11 +40,15 @@ final class GeneralSettingsPaneViewModel: ObservableObject {
         shortcutManager: ShortcutManager,
         captureController: CaptureController,
         appSettings: any AppSettingsProtocol,
+        settingsBackupService: any SettingsBackupService,
+        backupDialogs: any SettingsBackupDialogPresenting = SystemSettingsBackupDialogPresenter(),
         onResetAllSettingsToDefaults: @escaping @MainActor () -> Void
     ) {
         self.shortcutManager = shortcutManager
         self.captureController = captureController
         self.appSettings = appSettings
+        self.settingsBackupService = settingsBackupService
+        self.backupDialogs = backupDialogs
         self.onResetAllSettingsToDefaults = onResetAllSettingsToDefaults
 
         self.isCapturing = captureController.isCapturing
@@ -64,6 +70,34 @@ final class GeneralSettingsPaneViewModel: ObservableObject {
     @MainActor
     func resetAllSettingsToDefaults() {
         self.onResetAllSettingsToDefaults()
+        self.reloadFromSettings()
+    }
+
+    func exportSettings() {
+        guard let url = self.backupDialogs.chooseExportDestination() else { return }
+        do {
+            try self.settingsBackupService.export(to: url)
+        } catch {
+            self.backupDialogs.showError(error)
+        }
+    }
+
+    /// Validates the chosen file completely, then applies it only after the user confirms.
+    func importSettings() {
+        guard let url = self.backupDialogs.chooseImportFile() else { return }
+        do {
+            let plan = try self.settingsBackupService.planImport(contentsOf: url)
+            guard self.backupDialogs.confirmImport() else { return }
+            plan.apply()
+            self.reloadFromSettings()
+        } catch {
+            self.backupDialogs.showError(error)
+        }
+    }
+}
+
+private extension GeneralSettingsPaneViewModel {
+    func reloadFromSettings() {
         self.visibleAtLaunch = self.appSettings.visibleAtLaunch
         self.allowsURLAutomation = self.appSettings.allowsURLAutomation
         self.shortcutValidationMessage = self.shortcutManager.shortcutValidationMessage

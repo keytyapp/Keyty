@@ -271,3 +271,14 @@
 "update.last_checked_label" = "上次检查";
 "update.never" = "从不";
 "update.check_now_button" = "检查更新";
+
+/* Settings backup */
+"backup.title" = "设置备份";
+"backup.subtitle" = "将设置保存到文件，或从备份中恢复设置。";
+"backup.import_button" = "导入…";
+"backup.export_button" = "导出…";
+"backup.confirm_title" = "导入设置？";
+"backup.confirm_message" = "将替换文件中包含的设置。";
+"backup.apply" = "导入";
+"backup.invalid" = "此文件不是有效的 Keyty 设置备份。";
+"backup.unsupported_version" = "不支持此备份格式版本。";

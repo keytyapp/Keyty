@@ -272,3 +272,14 @@
 "update.last_checked_label" = "마지막 확인";
 "update.never" = "안 함";
 "update.check_now_button" = "업데이트 확인";
+
+/* Settings backup */
+"backup.title" = "설정 백업";
+"backup.subtitle" = "설정을 파일에 저장하거나 백업에서 복원합니다.";
+"backup.import_button" = "가져오기…";
+"backup.export_button" = "내보내기…";
+"backup.confirm_title" = "설정을 가져올까요?";
+"backup.confirm_message" = "파일에 포함된 설정을 덮어씁니다.";
+"backup.apply" = "가져오기";
+"backup.invalid" = "유효한 Keyty 설정 백업 파일이 아닙니다.";
+"backup.unsupported_version" = "지원하지 않는 백업 형식 버전입니다.";

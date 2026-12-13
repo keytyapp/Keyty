@@ -31,6 +31,7 @@ struct SettingsPaneRegistry {
                             shortcutManager: context.shortcutManager,
                             captureController: context.captureController,
                             appSettings: context.appSettings,
+                            settingsBackupService: context.settingsBackupService,
                             onResetAllSettingsToDefaults: {
                                 context.resetAllSettingsToDefaults()
                             }

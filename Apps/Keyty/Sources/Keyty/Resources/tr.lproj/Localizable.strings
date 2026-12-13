@@ -272,3 +272,14 @@
 "update.last_checked_label" = "Son denetleme";
 "update.never" = "Asla";
 "update.check_now_button" = "Güncellemeleri Denetle";
+
+/* Settings backup */
+"backup.title" = "Ayar yedeği";
+"backup.subtitle" = "Ayarlarınızı bir dosyaya kaydedin veya yedekten geri yükleyin.";
+"backup.import_button" = "İçe aktar…";
+"backup.export_button" = "Dışa aktar…";
+"backup.confirm_title" = "Ayarlar içe aktarılsın mı?";
+"backup.confirm_message" = "Dosyada bulunan ayarlar mevcut değerlerin yerini alacak.";
+"backup.apply" = "İçe aktar";
+"backup.invalid" = "Bu dosya geçerli bir Keyty ayar yedeği değil.";
+"backup.unsupported_version" = "Bu yedek biçiminin sürümü desteklenmiyor.";

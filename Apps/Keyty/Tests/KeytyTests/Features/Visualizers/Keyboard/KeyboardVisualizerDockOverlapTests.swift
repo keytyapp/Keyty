@@ -122,7 +122,7 @@ final class KeyboardVisualizerDockOverlapTests: XCTestCase {
 }
 
 /// One 1920×1080 display whose usable area starts above a bottom Dock.
-private final class DockScreenService: ScreenServiceProvider {
+final class DockScreenService: ScreenServiceProvider {
     private let screensSubject: CurrentValueSubject<[Screen], Never>
     private let bottomInset: CGFloat
 

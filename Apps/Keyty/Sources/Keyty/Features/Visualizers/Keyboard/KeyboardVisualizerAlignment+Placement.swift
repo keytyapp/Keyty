@@ -89,7 +89,7 @@ extension KeyboardVisualizerSettings {
             for: size,
             atNormalized: self.displayPosition(on: screen, using: screens),
             in: screen.frame,
-            horizontal: self.effectiveHorizontalAlignment,
+            horizontal: self.customHorizontalAlignment,
             vertical: self.customVerticalAlignment
         )
     }

@@ -131,18 +131,6 @@ final class KeyboardVisualizerSettings: KeyboardVisualizerSettingsProtocol, HasS
     ))
     var stackAxis: KeyboardVisualizerStackAxis
 
-    /// Horizontal alignment applied to custom placement.
-    ///
-    /// Only vertical stacks can be aligned horizontally - horizontal stacks always grow from a centered anchor.
-    var effectiveHorizontalAlignment: KeyboardVisualizerAlignment {
-        switch self.stackAxis {
-        case .vertical:
-            return self.customHorizontalAlignment
-        case .horizontal:
-            return .center
-        }
-    }
-
     /// Cross-axis alignment used by group layout.
     ///
     /// Preset anchors derive this from the pinned edge - custom placement uses whichever custom
@@ -150,7 +138,7 @@ final class KeyboardVisualizerSettings: KeyboardVisualizerSettingsProtocol, HasS
     var alignment: KeyboardVisualizerAlignment {
         if self.placementMode == .custom {
             switch self.stackAxis {
-            case .vertical:   return self.effectiveHorizontalAlignment
+            case .vertical:   return self.customHorizontalAlignment
             case .horizontal: return self.customVerticalAlignment
             }
         }
@@ -300,6 +288,8 @@ final class KeyboardVisualizerSettings: KeyboardVisualizerSettingsProtocol, HasS
         }
     }
 
+    /// Horizontal alignment applied to custom placement, for both stack axes: it names which edge
+    /// of the overlay stays on the custom position as the overlay grows.
     @Stored(.enum(KeyboardVisualizerSettingsKeys.customHorizontalAlignment, default: .center))
     var customHorizontalAlignment: KeyboardVisualizerAlignment {
         didSet {

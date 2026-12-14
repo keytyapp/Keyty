@@ -141,7 +141,7 @@ private extension KeyboardVisualizerPlacementWindowController {
 
     var previewAlignment: Alignment {
         Alignment(
-            horizontal: self.settings.effectiveHorizontalAlignment,
+            horizontal: self.settings.customHorizontalAlignment,
             vertical: self.settings.customVerticalAlignment
         )
     }

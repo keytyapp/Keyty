@@ -9,8 +9,8 @@
 import ProjectDescription
 
 let versionSettings: SettingsDictionary = [
-    "CURRENT_PROJECT_VERSION": "190",
-    "MARKETING_VERSION": "1.9.0",
+    "CURRENT_PROJECT_VERSION": "200",
+    "MARKETING_VERSION": "1.10.0",
 ]
 
 let appSettings = versionSettings.merging([

@@ -12,6 +12,7 @@ import SwiftUI
 struct MouseSettingsPane: View {
     @StateObject var model: MouseSettingsPaneViewModel
     @State var ringColorPanel = ColorPanelController()
+    @State var ripplesColorPanel = ColorPanelController()
     @State var iconBackgroundColorPanel = ColorPanelController()
     @State var iconTintColorPanel = ColorPanelController()
 

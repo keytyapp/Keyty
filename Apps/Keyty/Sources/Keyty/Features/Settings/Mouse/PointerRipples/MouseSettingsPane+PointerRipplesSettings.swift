@@ -99,7 +99,10 @@ extension MouseSettingsPane {
                 set: { selectionID in
                     if selectionID == MouseSettingsPaneViewModel.customRingColorSelectionID {
                         self.model.ripples.beginChoosingCustomColor()
-                        self.ringColorPanel.present(initialColor: self.model.ripples.color)
+                        self.ripplesColorPanel.onColorChange = { color in
+                            self.model.ripples.applyCustomColor(color)
+                        }
+                        self.ripplesColorPanel.present(initialColor: self.model.ripples.color)
                         return
                     }
 

@@ -107,6 +107,20 @@ final class MouseSettingsPaneViewModelTests: XCTestCase {
         XCTAssertTrue(self.ripplesSettings.isEnabled)
     }
 
+    func testRipplesCustomColorUpdatesOnlyRipplesSettings() {
+        self.model.ring.enabled = true
+        self.model.ripples.enabled = true
+        let ringColor = self.ringSettings.color.hexString
+        let customColor = NSColor(srgbRed: 0.2, green: 0.4, blue: 0.6, alpha: 0.8)
+
+        self.model.ripples.beginChoosingCustomColor()
+        self.model.ripples.applyCustomColor(customColor)
+
+        XCTAssertEqual(self.ripplesSettings.color.hexString, customColor.hexString)
+        XCTAssertEqual(self.ringSettings.color.hexString, ringColor)
+        XCTAssertEqual(self.model.ripples.colorSelectionID, MouseSettingsPaneViewModel.customRingColorSelectionID)
+    }
+
     func testExternalEnableChangesRefreshMouseSettings() async {
         let changed = self.expectation(description: "Mouse Settings refreshes")
         let observation = self.model.objectWillChange.first().sink { _ in
